@@ -16,7 +16,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=El+Messiri:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#fff6f8;--ink:#3b1026;--mut:#8a5a70;--rose:#ffd1df;--berry:#b3265f;--on:#fff;--gold:#f4b740;--card:#fff;--line:#f6c9d8;--leaf:#3f9b6e;--pot:#e46e95;--ringbg:rgba(179,38,95,.14);--ok:#2f8f62;--meh:#b7791f;--bad:#c83737}
 :root[data-theme=dark]{color-scheme:dark;--bg:#1a0c13;--ink:#fbe9f0;--mut:#cfa9ba;--rose:#4a1830;--berry:#ff86b0;--on:#2a0715;--card:#2a1420;--line:#4a2536;--leaf:#6fcf9d;--pot:#c2477a;--ringbg:rgba(255,134,176,.16);--ok:#6fcf9d;--meh:#f4b740;--bad:#ff8a8a}
@@ -124,6 +124,8 @@ textarea.in{min-height:80px;resize:vertical}
   <p class="warn" id="warn" hidden>امبارح فات، وعادي. بس اليوم ممنوع يفوت، اتفقنا؟</p>
   <div class="hab" id="hab"></div>
   <p class="sm" id="nexth"></p>
+  <h2>ديني اليوم</h2>
+  <div class="card" id="dnC"></div>
   <h2>المي</h2>
   <div class="card"><div class="row sb"><b id="waT"></b><div class="row"><button class="ghost" id="waM" aria-label="كاسة أقل">−</button><button class="pri" id="waP">+ كاسة</button></div></div><div class="glass" id="glass"></div><span class="sm">الكاسة 250 مل</span></div>
   <h2>نومي</h2>
@@ -132,12 +134,78 @@ textarea.in{min-height:80px;resize:vertical}
    <div class="row sb" style="margin-top:8px"><span class="sm">كيف كان نومك؟</span><div class="stars" id="slQ"></div></div>
    <p class="sm" id="slS" style="margin:4px 0 0"></p>
   </div>
+  <h2>الجوال</h2>
+  <div class="card"><div class="row"><input class="in" id="scI" type="number" step="0.25" min="0" max="24" inputmode="decimal" placeholder="ساعات الشاشة اليوم" aria-label="ساعات استخدام الجوال" style="flex:1"><button class="pri" id="scB">سجّلي</button></div><p class="sm" id="scS" style="margin:8px 0 6px"></p><div class="bar"><i id="scBar"></i></div></div>
   <h2>خطواتي</h2>
   <div class="card"><div class="row"><input class="in" id="stI" type="number" min="0" max="80000" inputmode="numeric" placeholder="عدد خطوات اليوم من تطبيق الصحة" aria-label="عدد خطوات اليوم" style="flex:1"><button class="pri" id="stB">سجّلي</button></div><p class="sm" id="stS" style="margin:8px 0 6px"></p><div class="bar"><i id="stBar"></i></div></div>
   <div id="rem"></div>
   <h2>ملخص اليوم</h2>
-  <div class="qs"><button data-go="food"><b id="qFood">0</b><span id="qFoodS">سعرة من</span></button><button data-go="body"><b id="qWo">—</b><span>تمرين اليوم</span></button><button data-go="beauty"><b id="qCare">0%</b><span>عنايتي اليوم</span></button><button data-go="beauty"><b id="qPer">—</b><span>دورتي</span></button></div>
+  <div class="qs"><button data-go="food"><b id="qFood">0</b><span id="qFoodS">سعرة من</span></button><button data-go="body"><b id="qWo">—</b><span>تمرين اليوم</span></button><button data-go="beauty"><b id="qCare">0%</b><span>عنايتي اليوم</span></button><button data-go="beauty"><b id="qPer">—</b><span>دورتي</span></button><button data-go="body"><b id="qBurn">—</b><span>سعرة حرقتيها تقريباً</span></button><button data-go="life|work"><b id="qWk">0</b><span>ساعات شغل اليوم</span></button></div>
   <div class="inst" id="inst" hidden>حطّي التطبيق على شاشة جوالك: بالآيفون من زر المشاركة اختاري «إضافة إلى الشاشة الرئيسية»، وبالأندرويد من قائمة كروم «تثبيت التطبيق».<br><button class="txt" id="instx">تمام، فهمت</button></div>
+ </div>
+</section>
+
+<style>
+.prw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.prw button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px;min-height:58px;display:grid;font-size:12px;line-height:1.3;color:inherit}
+.prw b{font-size:13.5px}
+.prw .p-o{background:var(--ok);border-color:var(--ok);color:#fff}
+.prw .p-l{background:var(--meh);border-color:var(--meh);color:#fff}
+.prw .p-q{background:var(--bad);border-color:var(--bad);color:#fff}
+.tsb{display:grid;place-items:center;position:relative;width:min(240px,70vw);aspect-ratio:1;margin:14px auto;border:0;background:none;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tsb svg{position:absolute;inset:0;width:100%;height:100%}
+.tsb span{position:relative;display:grid;justify-items:center;font-weight:700;color:var(--berry)}
+.tsb b{font-family:"El Messiri",serif;font-size:56px;line-height:1}
+.tsb:active{transform:scale(.97)}
+.dk{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:8px;color:inherit;touch-action:manipulation}
+.dk .dt{flex:1;font-size:18px;line-height:2;font-family:Amiri,Tajawal,serif}
+.dk .dc{flex:none;min-width:54px;height:54px;border-radius:50%;background:var(--rose);color:var(--berry);display:grid;place-items:center;font-weight:700;font-size:14px}
+.dk.on{opacity:.55}
+.dk.on .dc{background:var(--ok);color:#fff}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.rc{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px;display:grid;justify-items:center;font-size:11px;color:var(--mut);min-height:56px}
+.rc b{font-size:16px;color:var(--ink)}
+.rc.ok{background:var(--ok);border-color:var(--ok);color:#fff}.rc.ok b{color:#fff}
+.rc.ex{background:var(--meh);border-color:var(--meh);color:#fff}.rc.ex b{color:#fff}
+.rc.td{outline:3px solid var(--berry)}
+.th em{position:absolute;top:6px;inset-inline-start:6px;background:var(--berry);color:#fff;font-style:normal;font-size:11px;border-radius:99px;padding:1px 8px;z-index:1}
+.hdn{opacity:.7}
+</style>
+<section class="view pad top" id="v-deen" hidden>
+ <div class="seg" data-seg="deen"></div>
+ <div data-p="pray">
+  <p class="lead" id="hjT" style="margin:12px 0 0;font-weight:700;color:var(--berry)"></p>
+  <h2>صلواتي اليوم</h2>
+  <div id="prL"></div>
+  <p class="sm">اضغطي على الصلاة: مرة بوقتها، مرتين متأخرة، 3 مرات قضاء.</p>
+  <h3 style="margin:14px 0 6px">السنن</h3>
+  <div class="chips" id="snL"></div>
+  <div class="card" id="prS" style="margin-top:12px"></div>
+  <h2>قرآني</h2>
+  <div class="card" id="qrC"></div>
+ </div>
+ <div data-p="adh" hidden>
+  <h2>التسبيح</h2>
+  <div class="card" id="tsC"></div>
+  <h2>أذكاري</h2>
+  <div class="chips" id="adC"></div>
+  <div id="adL" style="margin-top:12px"></div>
+  <p class="sm">اضغطي على الذكر كل ما تقوليه، والعدّاد بيحسب. النصوص من الأذكار المشهورة، راجعيها على كتاب «حصن المسلم».</p>
+ </div>
+ <div data-p="fast" hidden>
+  <h2>صيامي اليوم</h2>
+  <div class="card" id="fsT"></div>
+  <h2>القضاء</h2>
+  <div class="card" id="qdC"></div>
+  <h2 id="rmH">رمضان</h2>
+  <div id="rmG"></div>
+  <h2>النوافل</h2>
+  <div class="card" id="nfC"></div>
+ </div>
+ <div data-p="cal" hidden>
+  <h2>المناسبات الجاية</h2>
+  <p class="lead">محسوبة على تقويم أم القرى، وممكن تختلف يوم حسب رؤية الهلال بالأردن.</p>
+  <div id="evL"></div>
  </div>
 </section>
 
@@ -162,9 +230,10 @@ textarea.in{min-height:80px;resize:vertical}
  <div class="seg" data-seg="food"></div>
  <div data-p="day">
  <h2>أكلي اليوم</h2>
- <div class="card"><div class="kc"><div class="big" id="kcN">0</div><div><div class="sm" id="kcS"></div><div class="bar" style="margin-top:6px"><i id="kcBar"></i></div></div></div><p class="verd" id="kcV"></p></div>
+ <div class="card"><div class="kc"><div class="big" id="kcN">0</div><div><div class="sm" id="kcS"></div><div class="bar" style="margin-top:6px"><i id="kcBar"></i></div></div></div><p class="verd" id="kcV"></p><p class="sm" id="kcB" style="margin:6px 0 0"></p></div>
  <div class="rule"><b>قاعدة مقاومة الإنسولين:</b> كلي الخضار أول، بعدين البروتين، والنشويات آخر شي. وامشي 10 دقايق بعد الوجبة.</div>
  <div id="meals"></div>
+ <button class="ghost" id="askDay" style="width:100%;margin-bottom:8px">اسألي Claude عن أكلي اليوم</button>
  <h2>اقتراحات بتناسبك</h2>
  <p class="lead">وجبات بتشبع وما بترفع السكر. اضغطي على وحدة وبتنضاف لوجبتك.</p>
  <div class="chips" id="sugT" style="margin-bottom:10px"></div>
@@ -176,6 +245,7 @@ textarea.in{min-height:80px;resize:vertical}
   <div class="cal" id="cal"></div>
   <h2>تقييم الشهر</h2>
   <div id="mRev"></div>
+  <button class="ghost" id="askMonth" style="width:100%;margin-top:8px">اسألي Claude يعملّي خطة أكل للشهر الجاي</button>
  </div>
  <div data-p="rec" hidden>
   <h2>وصفاتي</h2>
@@ -211,6 +281,10 @@ textarea.in{min-height:80px;resize:vertical}
 .wch{width:100%;height:230px;background:var(--card);border:2px solid var(--line);border-radius:22px;display:block;margin-top:14px;color:var(--ink)}
 </style>
 <section class="view pad top" id="v-body" hidden>
+ <div class="seg" data-seg="body"></div>
+ <div data-p="move">
+ <h2>حرقي اليوم</h2>
+ <div class="card" id="brC"></div>
  <h2>تمريني</h2>
  <p class="lead" id="woL"></p>
  <div class="bar"><i id="woBar"></i></div>
@@ -222,6 +296,8 @@ textarea.in{min-height:80px;resize:vertical}
  <h2>خطواتي</h2>
  <p class="lead" id="stL"></p>
  <div class="sbar" id="sbar"></div>
+ </div>
+ <div data-p="meas" hidden>
  <h2>وزني</h2>
  <p class="lead">مرة بالأسبوع، بنفس اليوم ونفس الوقت. الميزان بيتأخر، العادات لا.</p>
  <form class="row" id="wf"><input class="in" id="wi" type="number" step="0.1" min="30" max="250" inputmode="decimal" placeholder="وزن اليوم بالكيلو" aria-label="وزن اليوم بالكيلو" style="flex:1"><button class="pri">سجّلي</button></form>
@@ -234,6 +310,13 @@ textarea.in{min-height:80px;resize:vertical}
  <form id="msF"><div class="g2" id="msI"></div><button class="pri" style="width:100%;margin-top:12px">سجّلي القياسات</button></form>
  <div id="msT" style="margin-top:12px"></div>
  <div class="card" id="shape"></div>
+ </div>
+ <div data-p="heal" hidden>
+  <h2>صحتي</h2>
+  <p class="lead">الأمور اللي بشتغل على تحسينها بجسمي ونفسيتي، مع خطة ومدة ومتابعة. التمارين عامة، والأفضل تبدئي بأخصائي.</p>
+  <button class="pri" id="hlNew" style="width:100%">+ ضيفي شي بدك تحسّنيه</button>
+  <div id="hlL" style="margin-top:12px"></div>
+ </div>
 </section>
 
 <style>
@@ -281,11 +364,20 @@ details summary{cursor:pointer;font-weight:700;color:var(--berry);min-height:44p
   <div class="chips" id="wdC" style="margin:12px 0"></div>
   <div class="thg" id="wdG"></div>
  </div>
+ <div data-p="wish" hidden>
+  <h2>بدي أشتري</h2>
+  <p class="lead" id="byL"></p>
+  <button class="pri" id="byNew" style="width:100%">+ صوّري شي حابة تشتريه</button>
+  <div class="chips" id="byS" style="margin:12px 0"></div>
+  <div class="thg" id="byG"></div>
+ </div>
  <div data-p="of" hidden>
   <h2>تنسيقاتي</h2>
   <p class="lead" id="ofL"></p>
   <div class="chips" id="ofO" style="margin-bottom:10px"></div>
   <button class="pri" id="ofGo" style="width:100%">اقترحيلي تنسيقات</button>
+  <label class="row" style="margin-top:10px;font-size:15px;min-height:44px"><input type="checkbox" id="ofSe" checked style="width:22px;height:22px">بس قطع الفصل الحالي والقطع العامة</label>
+  <button class="ghost" id="askOf" style="width:100%">اسألي Claude عن تنسيقات من خزانتي</button>
   <div id="ofR" style="margin-top:12px"></div>
   <h2>تنسيقات حفظتها</h2>
   <div id="ofS"></div>
@@ -395,8 +487,8 @@ details summary{cursor:pointer;font-weight:700;color:var(--berry);min-height:44p
 </div>
 
 <style>
-.tabs{position:fixed;bottom:0;inset-inline:0;margin:auto;max-width:560px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:2px solid var(--line);border-radius:24px 24px 0 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 24px rgba(179,38,95,.08)}
-.tabs button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:1px;font-size:12.5px;font-weight:700;min-height:56px;border-radius:16px;padding:6px 0}
+.tabs{position:fixed;bottom:0;inset-inline:0;margin:auto;max-width:560px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--card);border-top:2px solid var(--line);border-radius:24px 24px 0 0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -6px 24px rgba(179,38,95,.08)}
+.tabs button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:1px;font-size:12px;font-weight:700;min-height:56px;border-radius:16px;padding:6px 0}
 .tabs button[aria-current=page]{color:var(--berry);background:var(--rose)}
 .toast{position:fixed;inset-inline:0;margin:auto;bottom:calc(90px + env(safe-area-inset-bottom));width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;font-weight:700;z-index:70;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;text-align:center}
 .toast.on{opacity:1;transform:none}
@@ -501,7 +593,10 @@ details.card summary{color:var(--berry)}
   <label>كاسات المي باليوم<input class="in" id="sWa" type="number" min="4" max="16" inputmode="numeric"></label>
   <label>ساعات الشغل بالأسبوع<input class="in" id="sWh" type="number" min="1" max="80" inputmode="numeric"></label>
   <label>شكل جسمي<select class="in" id="sShape"><option value="">حسب قياساتي</option><option value="apple">تفاحة</option><option value="pear">كمثرى</option><option value="hour">ساعة رملية</option><option value="rect">مستطيل</option><option value="inv">مثلث مقلوب</option></select></label>
+  <label>هدف ساعات الجوال<input class="in" id="sScr" type="number" step="0.5" min="0.5" max="24" inputmode="decimal"></label>
+  <label>صفحات القرآن باليوم<input class="in" id="sQt" type="number" min="1" max="604" inputmode="numeric"></label>
  </div>
+ <label>ملاحظات صحية بتنضاف لأسئلة Claude<textarea class="in" id="sHn" placeholder="مثلاً: عندي مقاومة إنسولين ونقص حديد وفيتامين د"></textarea></label>
  <p class="sm" id="sKcS"></p>
  <label>أيام الجامعة</label><div class="days" id="sUni"></div>
  <p class="err" id="sErr"></p>
@@ -569,6 +664,7 @@ road:'<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/>
 heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>',
 star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
 x:'<path d="M7 7l10 10M17 7 7 17"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
 fire:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-9-1 2-2 3-3.5 3.5C9 7 8.5 5.5 9 4c-3 2-5 5.5-5 9a6 6 0 0 0 8 8z"/>',
 leaf:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/>',
 cloud:'<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/>',
@@ -720,7 +816,7 @@ const SYM=[['cr','تشنجات'],['hd','صداع'],['bl','انتفاخ'],['tr','
 
 const K='y2027v2';
 let D;
-function norm(){['rc','rt','pp','win','pl','wd','of','mk'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});['plan','mr','ms','wk','wr'].forEach(k=>{D[k]=D[k]||{}});if(D.wst){Object.entries(D.wst).forEach(([s,v])=>{D.ms[s]={...(D.ms[s]||{}),waist:v}});delete D.wst}D.wtr=D.wtr||null;D.d=D.d||{};D.w=D.w||{};D.r=D.r||{};D.p0=D.p0||{};D.dr=Array.isArray(D.dr)?D.dr:[];D.bonus=Array.isArray(D.bonus)?D.bonus:[];D.hide=D.hide||{}}
+function norm(){['rc','rt','pp','win','pl','wd','of','mk','hl','buy'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[]});['plan','mr','ms','wk','wr'].forEach(k=>{D[k]=D[k]||{}});if(D.wst){Object.entries(D.wst).forEach(([s,v])=>{D.ms[s]={...(D.ms[s]||{}),waist:v}});delete D.wst}D.wtr=D.wtr||null;D.d=D.d||{};D.w=D.w||{};D.r=D.r||{};D.p0=D.p0||{};D.dr=Array.isArray(D.dr)?D.dr:[];D.bonus=Array.isArray(D.bonus)?D.bonus:[];D.hide=D.hide||{}}
 try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){D={}}
 norm();
 function store(){try{localStorage.setItem(K,JSON.stringify(D))}catch(e){toast('ما قدرت أحفظ على هالجهاز')}}
@@ -798,6 +894,8 @@ function boostOK(){const l=last7();return{ok:l.n>=5&&l.avg>=.8,pct:Math.round(l.
 const wkS=d=>addD(d,-((d.getDay()+1)%7));
 const wkC=(k,d)=>{let c=0;const a=wkS(d);for(let i=0;i<7;i++)if(on(k,ymd(addD(a,i))))c++;return c};
 function pts(){let p=0;for(const s in D.d){const x=D.d[s];p+=Object.values(x.h||{}).filter(Boolean).length*10;['walk','water','meals','care','move'].forEach(k=>{if(autoOn(k,s))p+=10});p+=Object.values(x.cr||{}).filter(Boolean).length*2;if(x.wo&&x.wo.x)p+=10;if(x.sl&&x.sl.w)p+=3;Object.values(x.fd||{}).forEach(m=>{if(m.length)p+=3})}
+ for(const s in D.d){const x=D.d[s];Object.values(x.pr||{}).forEach(v=>{p+=v==='o'?5:v==='l'?3:1});if(x.ad)['m','e'].forEach(c=>{if(x.ad[c]&&adDone(s,c))p+=10});p+=(x.qp||0)*2;if(x.fs&&x.fs!=='e')p+=20;p+=Math.floor(Object.values(x.tb||{}).reduce((a,b)=>a+b,0)/100)}
+ p+=D.hl.reduce((a,h)=>a+Object.keys(h.log||{}).length,0)*5;
  p+=D.rc.length*10+D.win.length*10+D.pl.filter(x=>x.st==='done').length*30+D.of.length*5+D.pp.reduce((a,x)=>a+(x.log||[]).length,0)*5+D.pp.length*10;
  return p+Object.keys(D.w).length*15+Object.keys(D.r).length*30+Object.values(D.p0).filter(Boolean).length*20+D.dr.filter(x=>x.ok).length*50}
 const lvl=p=>{let i=0;LV.forEach((l,j)=>{if(p>=l[0])i=j});return i};
@@ -830,9 +928,9 @@ function plant(st,p){
 const GL='<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M4 4h22l-3 32H7z" fill="FILL" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
 
 let V='today',sugSlot=null,pickSlot='b',pickCat='all';
-const TABS=[['today','اليوم','today'],['food','أكلي','meals'],['body','جسمي','heart'],['beauty','جمالي','care'],['life','حياتي','road']];
-const SUBS={food:[['day','اليوم'],['month','الشهر'],['rec','وصفاتي']],beauty:[['care','عنايتي'],['wd','خزانتي'],['of','تنسيقاتي'],['mk','مكياجي']],life:[['road','رحلتي'],['ppl','علاقاتي'],['work','شغلي'],['plans','خططي']]};
-const SUB={food:'day',beauty:'care',life:'road'};
+const TABS=[['today','اليوم','today'],['deen','ديني','moon'],['food','أكلي','meals'],['body','جسمي','heart'],['beauty','جمالي','care'],['life','حياتي','road']];
+const SUBS={deen:[['pray','صلاتي وقرآني'],['adh','أذكاري'],['fast','صيامي'],['cal','المناسبات']],body:[['move','تمريني'],['meas','وزني وقياساتي'],['heal','صحتي']],food:[['day','اليوم'],['month','الشهر'],['rec','وصفاتي']],beauty:[['care','عنايتي'],['wd','خزانتي'],['wish','بدي أشتري'],['of','تنسيقاتي'],['mk','مكياجي']],life:[['road','رحلتي'],['ppl','علاقاتي'],['work','شغلي'],['plans','خططي']]};
+const SUB={deen:'pray',body:'move',food:'day',beauty:'care',life:'road'};
 $('tabs').innerHTML=TABS.map(t=>'<button data-v="'+t[0]+'">'+ic(t[2])+'<span>'+t[1]+'</span></button>').join('');
 function show(v,sub){V=v;if(sub)SUB[v]=sub;document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!=='v-'+v});document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v?'page':'false'));
  document.querySelectorAll('[data-seg]').forEach(sg=>{const t=sg.dataset.seg;sg.innerHTML=SUBS[t].map(([k,n])=>'<button class="chip" data-sub="'+k+'" aria-pressed="'+(SUB[t]===k)+'">'+n+'</button>').join('');sg.parentElement.querySelectorAll(':scope>[data-p]').forEach(pp=>{pp.hidden=pp.dataset.p!==SUB[t]})});
@@ -844,7 +942,7 @@ function rToday(){
  $('hello').textContent=(hr<12?'صباح الخير':'مسا الخير')+(c.name?' يا '+c.name:' يا بطلة');
  const y0=parse(Y0);let yt,yp;
  if(now<y0){yt='باقي '+diff(y0,now)+' يوم على 2027. هلأ وقت المرحلة صفر.';yp=0}else{const k=Math.min(365,diff(now,y0)+1);yt='سنتي 2027: اليوم '+k+' من 365';yp=k/365}
- $('hdate').textContent=DAY[now.getDay()]+'، '+fmt(now);$('ysub').textContent=yt;$('ybar').style.width=(yp*100).toFixed(1)+'%';
+ $('hdate').textContent=DAY[now.getDay()]+'، '+fmt(now)+(hij(now)?' · '+hfmt(hij(now)):'');$('ysub').textContent=yt;$('ybar').style.width=(yp*100).toFixed(1)+'%';
  const sc=score(T),p=pts(),L=lvl(p);
  $('plant').innerHTML=plant(L,sc||0);
  const nx=LV[L+1];$('lvl').textContent='مستواي: '+LV[L][1]+(nx?' · باقي '+(nx[0]-p)+' نقطة':'');
@@ -951,7 +1049,7 @@ function rRoad(){
  $('rm').innerHTML=PH.map(x=>{const cl=T>=x.a&&T<=x.b?'now':T>x.b?'done':'';return '<div class="ph '+cl+'"><small>'+x.p+'</small><h3>'+x.n+(cl==='now'?'<span class="here">إنتِ هون</span>':'')+'</h3><p>'+x.f+'</p><div class="ok">'+x.ok+'</div></div>'}).join('');
  $('tl').innerHTML=P0.map(([k,l])=>'<button class="c" data-p0="'+k+'" aria-pressed="'+!!D.p0[k]+'"><span class="ck">'+ic('check')+'</span><span class="ct">'+l+'</span></button>').join('');
  const allD=Object.values(D.d),wdays=Object.keys(D.d).filter(s=>autoOn('water',s)).length;
- const BD=[['أول خطوة',pts()>0],['3 أيام ورا بعض',best()>=3],['أسبوع كامل',best()>=7],['شهر بطلة',best()>=30],['المرحلة صفر',P0.every(([k])=>D.p0[k])],['أول جلسة تمرين',sessions()>=1],['مستوى رياضة 2',lvlW()>=1],['10 آلاف خطوة',allD.some(x=>(x.st||0)>=10000)],['أول جري',allD.some(x=>x.wo&&x.wo.km>0&&lvlW()>=2)],['أول 5 كم',allD.some(x=>x.wo&&x.wo.km>=5)],['7 أيام مي',wdays>=7],['أول وزن',ws().length>0],['أول 5 كيلو',lost()>=5],['10 كيلو',lost()>=10],['4 مراجعات',Object.keys(D.r).length>=4],['أول حلم تحقق',D.dr.some(x=>x.ok)],['مستوى وردة',lvl(pts())>=3],['أول وصفة',D.rc.length>0],['أول تنسيق',D.of.length>0],['10 علاقات',D.pp.length>=10],['أول دورة خلصت',D.pl.some(x=>x.st==='done'&&x.c==='course')],['أول إنجاز بالشغل',D.win.length>0],['أول قياس',Object.keys(D.ms).length>0]];
+ const BD=[['أول خطوة',pts()>0],['3 أيام ورا بعض',best()>=3],['أسبوع كامل',best()>=7],['شهر بطلة',best()>=30],['المرحلة صفر',P0.every(([k])=>D.p0[k])],['أول جلسة تمرين',sessions()>=1],['مستوى رياضة 2',lvlW()>=1],['10 آلاف خطوة',allD.some(x=>(x.st||0)>=10000)],['أول جري',allD.some(x=>x.wo&&x.wo.km>0&&lvlW()>=2)],['أول 5 كم',allD.some(x=>x.wo&&x.wo.km>=5)],['7 أيام مي',wdays>=7],['أول وزن',ws().length>0],['أول 5 كيلو',lost()>=5],['10 كيلو',lost()>=10],['4 مراجعات',Object.keys(D.r).length>=4],['أول حلم تحقق',D.dr.some(x=>x.ok)],['مستوى وردة',lvl(pts())>=3],['أول وصفة',D.rc.length>0],['أول تنسيق',D.of.length>0],['10 علاقات',D.pp.length>=10],['أول دورة خلصت',D.pl.some(x=>x.st==='done'&&x.c==='course')],['أول إنجاز بالشغل',D.win.length>0],['أول قياس',Object.keys(D.ms).length>0],['أول ختمة',(D.khat||0)>0],['أسبوع صلوات بوقتها',Object.keys(D.d).filter(s=>prOnTime(s)===5).length>=7],['أذكار الصباح 7 أيام',Object.keys(D.d).filter(s=>D.d[s].ad&&adDone(s,'m')).length>=7],['أول صيام نافلة',Object.values(D.d).some(x=>x.fs==='n')],['أول خطة صحية',D.hl.length>0]];
  $('bd').innerHTML=BD.map(b=>'<div class="b'+(b[1]?' on':'')+'"><div class="m">'+ic('star')+'</div>'+b[0]+'</div>').join('');
  $('dr').innerHTML=D.dr.length?D.dr.map((x,i)=>'<li class="'+(x.ok?'ok':'')+'"><button class="st" data-i="'+i+'" aria-label="تحقق" aria-pressed="'+!!x.ok+'">'+ic('star')+'</button><span>'+esc(x.t)+'</span><button class="x" data-x="'+i+'" aria-label="احذفي">'+ic('x')+'</button></li>').join(''):'<li><span style="padding:8px">لسا ما كتبتي ولا حلم. ابلشي بواحد.</span></li>';
  const fr=ymd(addD(wkS(now),6)),cur=D.r[fr];
@@ -1058,8 +1156,8 @@ function rMeasure(){const f=firstMs(),l=lastMs(),ks=Object.keys(D.ms).sort();
  const sh=shapeOf(),S=SHAPE[sh];$('shape').innerHTML=S?'<div class="sm">شكل جسمي'+(C().shape?' (اخترته بالإعدادات)':' حسب قياساتي')+'</div><h3 style="color:var(--berry);margin:2px 0 4px">'+S.n+'</h3><p style="margin:0 0 6px">'+S.d+'</p><ul style="margin:0;padding-inline-start:20px">'+S.t.map(x=>'<li>'+x+'</li>').join('')+'</ul><p class="sm" style="margin:8px 0 0">الشكل بيتغير مع نزول الوزن، وبيتحدث لحاله مع كل قياس.</p>':'<b>شكل جسمي</b><p class="sm" style="margin:4px 0 0">سجّلي الصدر والخصر والأرداف، وبيطلعلك شكل جسمك ونصايح لبس بتناسبه.</p>'}
 
 // ===== خزانتي =====
-const WCAT=[['top','بلوزات وتوبات'],['shirt','قمصان'],['knit','كنزات'],['pants','بناطيل'],['jeans','جينز'],['skirt','تنانير'],['dress','فساتين وعبايات'],['jacket','جاكيتات وكارديغان ومعاطف'],['hijab','شالات وحجابات'],['cap','قمطات وبونيه'],['shoes','أحذية'],['bag','شنط'],['acc','إكسسوارات'],['glass','نظارات وساعات'],['sport','ملابس رياضة'],['home','بيجامات وبيت'],['under','ملابس داخلية']];
-const ROLE={top:'top',shirt:'top',knit:'top',pants:'bot',jeans:'bot',skirt:'bot',dress:'full',jacket:'lay',hijab:'hij',cap:'cap',shoes:'sho',bag:'bag',acc:'acc',glass:'acc',sport:'full',home:'full'};
+const WCAT=[['top','بلوزات وتوبات'],['shirt','قمصان'],['knit','كنزات'],['pants','بناطيل'],['jeans','جينز'],['skirt','تنانير'],['dress','فساتين وعبايات'],['jacket','جاكيتات وكارديغان ومعاطف'],['hijab','شالات وحجابات'],['cap','قمطات وبونيه'],['shoes','أحذية'],['bag','شنط'],['acc','إكسسوارات: حلق وسلاسل وأساور وخواتم'],['pin','دبابيس وإكسسوارات الحجاب'],['belt','أحزمة'],['glass','نظارات وساعات'],['sport','ملابس رياضة'],['home','بيجامات وبيت'],['under','ملابس داخلية']];
+const ROLE={top:'top',shirt:'top',knit:'top',pants:'bot',jeans:'bot',skirt:'bot',dress:'full',jacket:'lay',hijab:'hij',cap:'cap',shoes:'sho',bag:'bag',acc:'acc',pin:'acc',belt:'acc',glass:'acc',sport:'full',home:'full'};
 const COLS=[['أسود','#111111',1],['أبيض','#ffffff',1],['بيج','#d9c2a0',1],['كريمي','#f3e9d2',1],['رمادي','#9a9a9a',1],['كحلي','#1f2a4a',1],['بني','#6b4226',1],['جينز','#4f6d9a',1],['فضي','#c0c0c0',1],['زهري','#f4a6bd',0,'c'],['توتي','#b3265f',0,'c'],['أحمر','#c62828',0,'w'],['خمري','#6d1b2f',0,'w'],['برتقالي','#ef7d2c',0,'w'],['أصفر','#f2c94c',0,'w'],['ذهبي','#d4a537',0,'w'],['زيتي','#6b6b3a',0,'w'],['أخضر','#3f9b6e',0,'c'],['أزرق','#2f6fd6',0,'c'],['سماوي','#8cc8e8',0,'c'],['موف','#9b7bb8',0,'c'],['منقوش','repeating-linear-gradient(45deg,#f4a6bd 0 6px,#fff 6px 12px)',0,'p']];
 const COLX=Object.fromEntries(COLS.map(c=>[c[0],c]));
 const isN=c=>(COLX[c]||[])[2]===1;
@@ -1067,17 +1165,17 @@ const OCC=[['daily','يومي وجامعة'],['work','شغل'],['out','طلعة'
 let WDC='all';
 const catN=(L,k)=>(L.find(x=>x[0]===k)||['',''])[1];
 const thumb=(it,lab)=>'<button class="th" data-wd="'+it.id+'">'+(it.img?'<img data-img="'+it.img+'" alt="">':'<i style="background:'+((COLX[it.col]||[])[1]||'#ccc')+'"></i>')+'<span>'+esc(lab)+'</span></button>';
-function wdForm(it){it=it||{c:'top',col:'أسود',oc:['daily']};openSheet(it.id?'عدّلي القطعة':'قطعة جديدة',photoIn(it.img)+'<label>النوع'+selIn('c',WCAT,it.c)+'</label><label>اللون</label>'+chipsIn('col',COLS.map(c=>[c[0],'<i class="sw" style="background:'+c[1]+'"></i>'+c[0]]),it.col,'radio')+'<label>بلبسها لـ</label>'+chipsIn('oc',OCC,it.oc||[])+'<label>اسم أو ملاحظة<input class="in" id="f_n" maxlength="60" value="'+esc(it.n)+'" placeholder="مثلاً: بنطلون واسع قماش"></label>'+btns('wdSave','wdDel',it.id),{id:it.id})}
-ACT.wdSave=async()=>{const id=SH.id||uid('w'),old=D.wd.find(x=>x.id===id);const it={id,c:val('c'),col:chk('col')[0]||'أسود',oc:chk('oc'),n:val('n')};it.img=await keepImg(old,id);if(old)Object.assign(old,it);else D.wd.push(it);closeSheet();save();toast(old?'انحفظت':'انضافت لخزانتك')};
+function wdForm(it){it=it||{c:'top',col:'أسود',oc:['daily']};openSheet(it.id?'عدّلي القطعة':'قطعة جديدة',photoIn(it.img)+'<label>النوع'+selIn('c',WCAT,it.c)+'</label><label>اللون</label>'+chipsIn('col',COLS.map(c=>[c[0],'<i class="sw" style="background:'+c[1]+'"></i>'+c[0]]),it.col,'radio')+'<label>بلبسها لـ</label>'+chipsIn('oc',OCC,it.oc||[])+'<label>الفصل</label>'+chipsIn('se',SEAS,it.se||'all','radio')+'<label>اسم أو ملاحظة<input class="in" id="f_n" maxlength="60" value="'+esc(it.n)+'" placeholder="مثلاً: بنطلون واسع قماش"></label>'+btns('wdSave','wdDel',it.id),{id:it.id})}
+ACT.wdSave=async()=>{const id=SH.id||uid('w'),old=D.wd.find(x=>x.id===id);const it={id,c:val('c'),col:chk('col')[0]||'أسود',oc:chk('oc'),se:chk('se')[0]||'all',n:val('n')};it.img=await keepImg(old,id);if(old)Object.assign(old,it);else D.wd.push(it);closeSheet();save();toast(old?'انحفظت':'انضافت لخزانتك')};
 ACT.wdDel=async b=>{if(!sure(b))return;const it=D.wd.find(x=>x.id===SH.id);if(it)await imgDel(it.img);D.wd=D.wd.filter(x=>x.id!==SH.id);D.of=D.of.filter(o=>!o.ids.includes(SH.id));closeSheet();save()};
 function rWd(){const n=D.wd.length,ph=D.wd.filter(x=>x.img).length;$('wdL').textContent=n?n+' قطعة بخزانتك، منها '+ph+' مصوّرة. صوري كل قطعة وحدها على خلفية فاضية.':'صوّري قطعة قطعة، وحددي نوعها ولونها ولوين بتلبسيها. هيك التطبيق بيقدر يركّبلك تنسيقات.';
- const cats=WCAT.filter(([k])=>D.wd.some(x=>x.c===k));if(WDC!=='all'&&!cats.find(c=>c[0]===WDC))WDC='all';
- $('wdC').innerHTML=n?'<button class="chip" data-wdc="all" aria-pressed="'+(WDC==='all')+'">الكل '+n+'</button>'+cats.map(([k,nm])=>'<button class="chip" data-wdc="'+k+'" aria-pressed="'+(WDC===k)+'">'+nm+' '+D.wd.filter(x=>x.c===k).length+'</button>').join(''):'';
+ const cats=WCAT;
+ $('wdC').innerHTML=1?'<button class="chip" data-wdc="all" aria-pressed="'+(WDC==='all')+'">الكل '+n+'</button>'+cats.map(([k,nm])=>'<button class="chip" data-wdc="'+k+'" aria-pressed="'+(WDC===k)+'">'+nm+' '+D.wd.filter(x=>x.c===k).length+'</button>').join(''):'';
  $('wdG').innerHTML=D.wd.filter(x=>WDC==='all'||x.c===WDC).slice().reverse().map(it=>thumb(it,(it.n||catN(WCAT,it.c))+' · '+it.col)).join('')}
 
 // ===== تنسيقاتي =====
 let OFO='daily',OFR=[];
-function genOutfits(occ){const pool=D.wd.filter(x=>!x.oc||!x.oc.length||x.oc.includes(occ)),by=r=>pool.filter(x=>ROLE[x.c]===r);
+function genOutfits(occ){const se=curSe(),useSe=!$('ofSe')||$('ofSe').checked,pool=D.wd.filter(x=>(!x.oc||!x.oc.length||x.oc.includes(occ))&&(!useSe||!x.se||x.se==='all'||x.se===se)),by=r=>pool.filter(x=>ROLE[x.c]===r);
  const tops=by('top'),bots=by('bot'),full=by('full').filter(x=>occ==='sport'||x.c!=='sport').filter(x=>occ==='home'||x.c!=='home'),lay=by('lay'),hij=by('hij'),cap=by('cap'),sho=by('sho'),bag=by('bag'),acc=by('acc');
  const res=[],seen=new Set();
  for(let t=0;t<120&&res.length<3;t++){let base;
@@ -1170,12 +1268,158 @@ function rRem(){const it=[],tm=ymd(addD(now,1));
  const due=D.pp.filter(ppDue);if(due.length)it.push(['life|ppl','صار وقتك تحكي مع: '+due.slice(0,3).map(p=>esc(p.n)).join('، ')+(due.length>3?' و'+(due.length-3)+' كمان':'')]);
  let cd=0;allCare().forEach(c=>{if(c[2]!=='d'){const st=careStatus(c,CARE.filter(z=>z[2]==='n').indexOf(c));if(st.due&&!st.doneT)cd++}});if(cd)it.push(['beauty|care','عندك '+cd+' شغلات عناية مستحقة اليوم']);
  const pl=D.plan[T];if(pl){const n=Object.values(pl).flat().map(x=>fItem(x)?.n).filter(Boolean);if(n.length)it.push(['food|day','مخطط لأكلك اليوم: '+n.slice(0,3).map(esc).join('، ')])}
+ D.hl.filter(h=>hlDue(h)&&!(h.log||{})[T]).forEach(h=>it.push(['body|heal','تمارين «'+esc(h.t)+'» اليوم']));
+ events().filter(e=>e.i<=3).forEach(e=>it.push(['deen|cal',(e.i===0?'اليوم: ':e.i===1?'بكرا: ':'بعد '+e.i+' أيام: ')+e.n]));
+ {const w=naflWhy(addD(now,1));if(w.length)it.push(['deen|fast','بكرا صيام مستحب: '+w.join('، ')])}
  if(D.wtr)it.push(['life|work','عدّاد الشغل شغّال من '+new Date(D.wtr).toTimeString().slice(0,5)]);
  $('rem').innerHTML=it.length?'<h2>تذكيرات اليوم</h2>'+it.map(([g,t])=>'<button class="li" data-rem="'+g+'"><span class="tx">'+t+'</span>'+ic('star')+'</button>').join(''):''}
 
+// ===== الهجري والمناسبات =====
+const HMON=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+let HJF=null;for(const ca of ['islamic-umalqura','islamic-civil','islamic']){try{const f=new Intl.DateTimeFormat('en-u-ca-'+ca+'-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});if(f.resolvedOptions().calendar.indexOf('islamic')===0&&f.formatToParts(new Date()).some(p=>p.type==='month')){HJF=f;break}}catch(e){}}
+const hjC={};
+function hij(d){const k=ymd(d);if(hjC[k]!==undefined)return hjC[k];if(!HJF)return null;const o={};try{HJF.formatToParts(d).forEach(p=>{if(p.type==='day'||p.type==='month'||p.type==='year')o[p.type]=parseInt(p.value,10)})}catch(e){}return hjC[k]=o.day?{d:o.day,m:o.month,y:o.year}:null}
+const hfmt=h=>h?h.d+' '+HMON[h.m-1]+' '+h.y:'';
+const HEV=[[1,1,'رأس السنة الهجرية',''],[1,9,'تاسوعاء','صيام مستحب'],[1,10,'عاشوراء','صيام مستحب'],[3,12,'المولد النبوي',''],[7,27,'الإسراء والمعراج',''],[8,15,'النصف من شعبان',''],[9,1,'أول يوم رمضان','صيام فرض'],[9,21,'بداية العشر الأواخر','قيام وقرآن'],[9,27,'ليلة 27 رمضان','قيام ودعاء'],[10,1,'عيد الفطر','الصيام ممنوع'],[10,2,'بداية الست من شوال','صيام مستحب'],[12,1,'بداية العشر من ذي الحجة','صيام وذكر'],[12,9,'يوم عرفة','صيام مستحب'],[12,10,'عيد الأضحى','الصيام ممنوع']];
+let EVC=null;
+function events(){if(EVC&&EVC.t===T)return EVC.l;const l=[];for(let i=0;i<400;i++){const d=addD(now,i),h=hij(d);if(!h)break;HEV.forEach(e=>{if(e[0]===h.m&&e[1]===h.d)l.push({d,h,n:e[2],k:e[3],i})})}EVC={t:T,l};return l}
+function naflWhy(d){const h=hij(d),w=d.getDay(),r=[];if(h){if(h.m===9||(h.m===10&&h.d===1)||(h.m===12&&h.d>=10&&h.d<=13))return []}if(w===1)r.push('الاثنين');if(w===4)r.push('الخميس');if(h){if(h.d>=13&&h.d<=15)r.push('الأيام البيض');if(h.m===1&&h.d===9)r.push('تاسوعاء');if(h.m===1&&h.d===10)r.push('عاشوراء');if(h.m===12&&h.d===9)r.push('يوم عرفة');else if(h.m===12&&h.d<9)r.push('العشر من ذي الحجة');if(h.m===10&&h.d>=2)r.push('الست من شوال')}return r}
+let RMC=null;
+function ramadan(){if(RMC&&RMC.t===T)return RMC.l;const l=[];let y=null;for(let i=-40;i<400;i++){const d=addD(now,i),h=hij(d);if(!h)break;if(h.m===9){if(y===null)y=h.y;if(h.y!==y)break;l.push({d,s:ymd(d),n:h.d,y:h.y})}else if(l.length)break}RMC={t:T,l};return l}
+const inRam=s=>{const h=hij(parse(s));return !!h&&h.m===9};
+
+// ===== الصلاة والقرآن =====
+const PRS=[['fj','الفجر'],['dh','الظهر'],['as','العصر'],['mg','المغرب'],['is','العشا']];
+const PRST={o:['بوقتها','b-top'],l:['متأخرة','b-ok'],q:['قضاء','b-bad']};
+const nextPr=v=>!v?'o':v==='o'?'l':v==='l'?'q':'';
+const exempt=s=>(dd(s).pd||0)>0;
+const prOnTime=s=>{const p=dd(s).pr||{};return PRS.filter(([k])=>p[k]==='o').length};
+const prDone=s=>{const p=dd(s).pr||{};return PRS.filter(([k])=>p[k]).length};
+const SNN=[['rw','السنن الرواتب'],['du','الضحى'],['wt','الوتر'],['qy','قيام الليل']];
+function qrAdd(n){const x=day(T);if(n<0&&!(x.qp>0))return;x.qp=Math.max(0,(x.qp||0)+n);let pos=(D.qpos||0)+n;if(pos>=604){D.khat=(D.khat||0)+1;pos-=604;setTimeout(()=>{boom();toast('ختمة كاملة! الله يتقبل منك')},200)}D.qpos=Math.max(0,pos);save()}
+function rPray(){const h=hij(now),ex=exempt(T),p=dd(T).pr||{},sn=dd(T).sn||{};
+ $('hjT').textContent=DAY[now.getDay()]+' '+fmt(now)+(h?' · '+hfmt(h)+' هـ':'');
+ $('prL').innerHTML=ex?'<div class="card">أيام الدورة: الصلاة معفاة، وما بتنقضى. الأذكار والدعاء والاستغفار مستمرين.</div>':PRS.map(([k,n])=>'<button class="li" data-pr="'+k+'"><span class="tx"><b>'+n+'</b></span>'+(p[k]?'<span class="badge '+PRST[p[k]][1]+'">'+PRST[p[k]][0]+'</span>':'<span class="tg">اضغطي لما تصلي</span>')+'</button>').join('');
+ $('snL').innerHTML=SNN.map(([k,n])=>'<button class="chip" data-sn="'+k+'" aria-pressed="'+!!sn[k]+'">'+n+'</button>').join('');
+ let ok=0,tot=0;for(let i=0;i<7;i++){const s=ymd(addD(now,-i));if(exempt(s))continue;tot+=5;ok+=prOnTime(s)}
+ $('prS').innerHTML='<b>آخر 7 أيام</b><div class="bar" style="margin:8px 0 4px"><i style="width:'+(tot?ok/tot*100:0)+'%"></i></div><span class="sm">'+ok+' صلاة بوقتها من '+tot+(tot&&ok/tot>=.9?'. ما شاء الله!':'. الفجر أصعب وحدة، حطي منبه وخلي الجوال برا الغرفة.')+'</span>';
+ const tq=+C().qt||4,qp=dd(T).qp||0,pos=D.qpos||0;
+ $('qrC').innerHTML='<div class="kc"><div class="big">'+qp+'</div><div><div class="sm">صفحة اليوم من '+tq+'</div><div class="bar" style="margin-top:6px"><i style="width:'+Math.min(100,qp/tq*100)+'%"></i></div></div></div><div class="row" style="margin:12px 0"><button class="ghost" data-q="-1" aria-label="صفحة أقل">−</button><button class="pri" data-q="1">+ صفحة</button><button class="ghost" data-q="2">+2</button><button class="ghost" data-q="5">+5</button><button class="ghost" data-q="20">+ جزء</button></div><b>ختمتي</b><div class="bar" style="margin:6px 0 4px"><i style="width:'+(pos/604*100)+'%"></i></div><span class="sm">وصلتي صفحة '+pos+' من 604 (تقريباً الجزء '+Math.min(30,Math.floor(pos/20.13)+1)+')'+(D.khat?' · '+D.khat+' ختمة كاملة':'')+' · بهالمعدل بتختمي خلال '+Math.ceil((604-pos)/tq)+' يوم</span><div class="row" style="margin-top:10px"><input class="in" id="qrP" type="number" min="0" max="604" inputmode="numeric" placeholder="وصلت صفحة كم؟" style="flex:1" aria-label="رقم الصفحة"><button class="ghost" id="qrPB">حدّثي</button></div>'}
+
+// ===== الأذكار والتسبيح =====
+const KURSI='أعوذ بالله من الشيطان الرجيم: اللَّهُ لا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لا تَأْخُذُهُ سِنَةٌ وَلا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ';
+const IKH='بسم الله الرحمن الرحيم: قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ';
+const FLQ='بسم الله الرحمن الرحيم: قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ';
+const NAS='بسم الله الرحمن الرحيم: قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ';
+const ISTG='اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت';
+const TAHL='لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير';
+const COMMON=[['اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت',3],['اللهم إني أعوذ بك من الكفر والفقر، وأعوذ بك من عذاب القبر، لا إله إلا أنت',3],['حسبي الله لا إله إلا هو، عليه توكلت وهو رب العرش العظيم',7],['اللهم إني أسألك العفو والعافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي وعن يميني وعن شمالي ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي',1],['اللهم عالم الغيب والشهادة، فاطر السماوات والأرض، رب كل شيء ومليكه، أشهد أن لا إله إلا أنت، أعوذ بك من شر نفسي، ومن شر الشيطان وشركه، وأن أقترف على نفسي سوءاً أو أجره إلى مسلم',1],['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء، وهو السميع العليم',3],['رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً',3],['يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين',1]];
+const ADH=[
+['m','أذكار الصباح',[[KURSI,1],[IKH,3],[FLQ,3],[NAS,3],['أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر',1],['اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور',1],[ISTG,1],['اللهم إني أصبحت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك',4],['اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر',1]].concat(COMMON,[['أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين',1],['سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته',3],[TAHL,10],['سبحان الله وبحمده',100],['أستغفر الله وأتوب إليه',100],['اللهم صل وسلم على نبينا محمد',10]])],
+['e','أذكار المسا',[[KURSI,1],[IKH,3],[FLQ,3],[NAS,3],['أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر',1],['اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير',1],[ISTG,1],['اللهم إني أمسيت أشهدك، وأشهد حملة عرشك، وملائكتك، وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمداً عبدك ورسولك',4],['اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر',1]].concat(COMMON,[['أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين',1],['أعوذ بكلمات الله التامات من شر ما خلق',3],[TAHL,10],['سبحان الله وبحمده',100],['اللهم صل وسلم على نبينا محمد',10]])],
+['pr','بعد الصلاة',[['أستغفر الله',3],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام',1],[TAHL+'، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد',1],['سبحان الله',33],['الحمد لله',33],['الله أكبر',33],[TAHL,1],[KURSI,1],['الإخلاص والفلق والناس (3 مرات بعد الفجر والمغرب)',1]]],
+['sl','قبل النوم',[['باسمك اللهم أموت وأحيا',1],['باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين',1],[KURSI,1],['الإخلاص والفلق والناس: اجمعي كفيك وانفثي فيهما، وامسحي بهما جسمك',3],['آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ، كُلٌّ آمَنَ بِاللَّهِ وَمَلائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ، لا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ، وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا، لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ، رَبَّنَا لا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا، رَبَّنَا وَلا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا، رَبَّنَا وَلا تُحَمِّلْنَا مَا لا طَاقَةَ لَنَا بِهِ، وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا، أَنْتَ مَوْلانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ',1],['اللهم قني عذابك يوم تبعث عبادك',3],['سبحان الله',33],['الحمد لله',33],['الله أكبر',34]]],
+['wk','لما أصحى',[['الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور',1]]],
+['hm','البيت والطلعة',[['عند الطلعة من البيت: بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله',1],['عند دخول البيت: بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا',1],['عند دخول الحمام: بسم الله، اللهم إني أعوذ بك من الخبث والخبائث',1],['عند الطلعة من الحمام: غفرانك',1],['عند لبس الثوب: الحمد لله الذي كساني هذا الثوب ورزقنيه من غير حول مني ولا قوة',1],['عند دخول المسجد: اللهم افتح لي أبواب رحمتك',1],['عند الطلعة من المسجد: اللهم إني أسألك من فضلك',1]]],
+['fd','الأكل',[['قبل الأكل: بسم الله',1],['إذا نسيتي بالأول: بسم الله أوله وآخره',1],['بعد الأكل: الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة',1],['دعاء للي عزمك: اللهم بارك لهم فيما رزقتهم، واغفر لهم وارحمهم',1]]],
+['tr','السفر والركوب',[['عند الركوب: بسم الله، الحمد لله، سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون',1],['دعاء السفر: الله أكبر، الله أكبر، الله أكبر، سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون، اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هون علينا سفرنا هذا واطو عنا بعده، اللهم أنت الصاحب في السفر والخليفة في الأهل',1]]],
+['ds','الهم والكرب',[['لا إله إلا أنت سبحانك إني كنت من الظالمين',1],['اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال',1],['لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم',1],['اللهم رحمتك أرجو، فلا تكلني إلى نفسي طرفة عين، وأصلح لي شأني كله، لا إله إلا أنت',1],['حسبنا الله ونعم الوكيل',1],['الله الله ربي لا أشرك به شيئاً',1]]],
+['st','الدراسة والشغل والعرض',[['رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي ۝ يَفْقَهُوا قَوْلِي',1],['رَبِّ زِدْنِي عِلْمًا',1],['اللهم لا سهل إلا ما جعلته سهلاً، وأنت تجعل الحزن إذا شئت سهلاً',1]]],
+['ot','مواقف متنوعة',[['عند المطر: اللهم صيباً نافعاً',1],['بعد المطر: مطرنا بفضل الله ورحمته',1],['عند الرعد: سبحان الذي يسبح الرعد بحمده والملائكة من خيفته',1],['عند الريح: اللهم إني أسألك خيرها، وأعوذ بك من شرها',1],['عند العطاس: الحمد لله، وجوابه: يرحمك الله، والرد: يهديكم الله ويصلح بالكم',1],['عند الغضب: أعوذ بالله من الشيطان الرجيم',1],['عند زيارة المريض: لا بأس، طهور إن شاء الله',1],['لما تشوفي شي بيعجبك: ما شاء الله، لا قوة إلا بالله',1],['لما يصير شي بيفرح: الحمد لله الذي بنعمته تتم الصالحات',1],['لما يصير شي ما بيعجبك: الحمد لله على كل حال',1],['عند المصيبة: إنا لله وإنا إليه راجعون، اللهم أجرني في مصيبتي واخلف لي خيراً منها',1],['تهنئة الزواج: بارك الله لك، وبارك عليك، وجمع بينكما في خير',1]]]
+];
+const ADX=Object.fromEntries(ADH.map(a=>[a[0],a]));
+let ADS=null;
+const adCnt=(s,c,i)=>(((dd(s).ad||{})[c]||{})[i])||0;
+const adDone=(s,c)=>ADX[c][2].every((it,i)=>adCnt(s,c,i)>=it[1]);
+const adProg=(s,c)=>{const a=ADX[c][2];return a.filter((it,i)=>adCnt(s,c,i)>=it[1]).length/a.length};
+const TSB=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','اللهم صل على محمد','لا حول ولا قوة إلا بالله','سبحان الله وبحمده'];
+let TSP=0,TST=33;
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+function rTsb(){const tb=dd(T).tb||{},c=tb[TSP]||0,tot=Object.values(tb).reduce((a,b)=>a+b,0),r=TST?c%TST:c,L=2*Math.PI*88,p=TST?(c&&r===0?1:r/TST):0;
+ $('tsC').innerHTML='<div class="chips">'+TSB.map((t,i)=>'<button class="chip" data-tsp="'+i+'" aria-pressed="'+(i===TSP)+'">'+t+'</button>').join('')+'</div><button class="tsb" id="tsGo" aria-label="سبّحي"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="var(--rose)" stroke="var(--ringbg)" stroke-width="12"/><circle cx="100" cy="100" r="88" fill="none" stroke="var(--berry)" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(p*L).toFixed(1)+' '+L.toFixed(1)+'" transform="rotate(-90 100 100)"/></svg><span><b>'+c+'</b>'+TSB[TSP]+'</span></button><div class="row sb"><div class="chips">'+[33,100,0].map(n=>'<button class="chip" data-tst="'+n+'" aria-pressed="'+(TST===n)+'">'+(n||'بلا حد')+'</button>').join('')+'</div><button class="txt" id="tsR">صفّري</button></div><p class="sm" style="margin:6px 0 0">مجموع تسبيحك اليوم '+tot+'</p>'}
+function rAdh(){if(!ADS){const h=now.getHours();ADS=h<12?'m':h<21?'e':'sl'}
+ $('adC').innerHTML=ADH.map(([k,n])=>'<button class="chip" data-ads="'+k+'" aria-pressed="'+(ADS===k)+'">'+n+(adDone(T,k)?' ✓':'')+'</button>').join('');
+ const a=ADX[ADS],pr=adProg(T,ADS);
+ $('adL').innerHTML='<div class="row sb"><h3 style="color:var(--berry)">'+a[1]+'</h3><button class="txt" id="adR">من جديد</button></div><div class="bar" style="margin:6px 0 12px"><i style="width:'+pr*100+'%"></i></div>'+a[2].map((it,i)=>{const c=adCnt(T,ADS,i),dn=c>=it[1];return '<button class="dk'+(dn?' on':'')+'" data-dk="'+i+'"><span class="dt">'+it[0]+'</span><span class="dc">'+(dn?ic('check'):c+'/'+it[1])+'</span></button>'}).join('')}
+
+// ===== الصيام =====
+const FSN={r:['صايمة رمضان','b-top'],e:['مفطرة بعذر','b-ok'],n:['صايمة نافلة','b-top'],q:['صايمة قضاء','b-top']};
+function qadaOwed(){let m=0,dn=0;for(const s in D.d){const x=D.d[s];if(x.fs==='q')dn++;if(s<=T&&inRam(s)&&(x.fs==='e'||(x.pd>0&&x.fs!=='r')))m++}return{m,dn,left:Math.max(0,(+D.qd0||0)+m-dn)}}
+function rFast(){const ram=inRam(T),ex=exempt(T),fs=dd(T).fs||'',why=naflWhy(now),wt=naflWhy(addD(now,1));
+ let h='';if(ram)h+='<p style="margin:0 0 10px"><b>رمضان كريم.</b> '+(ex?'أيام الدورة: الإفطار واجب، وبتنحسب أيام قضاء.':'')+'</p><div class="chips">'+['r','e'].map(k=>'<button class="chip" data-fs="'+k+'" aria-pressed="'+(fs===k)+'">'+FSN[k][0]+'</button>').join('')+'</div>';
+ else h+=(why.length?'<p style="margin:0 0 10px">صيام مستحب اليوم: <b>'+why.join('، ')+'</b></p>':'<p class="sm" style="margin:0 0 10px">ما في صيام مستحب مميز اليوم، بس النافلة مفتوحة.</p>')+'<div class="chips">'+['n','q'].map(k=>'<button class="chip" data-fs="'+k+'" aria-pressed="'+(fs===k)+'">'+FSN[k][0]+'</button>').join('')+'<button class="chip" data-fs="" aria-pressed="'+(!fs)+'">مش صايمة</button></div>'+(wt.length?'<p class="sm" style="margin:10px 0 0">بكرا: '+wt.join('، ')+'. نيّتي من الليل.</p>':'');
+ if(fs&&!ex)h+='<p class="sm" style="margin:10px 0 0">صيامك بيوثر على أكلك: خلي الفطور بروتين وخضار، واشربي مي كتير بين الفطور والسحور.</p>';
+ $('fsT').innerHTML=h;
+ const q=qadaOwed();$('qdC').innerHTML='<div class="kc"><div class="big">'+q.left+'</div><div class="sm">يوم قضاء باقي عليكِ'+(q.m?' (منها '+q.m+' من رمضان مسجلة هون)':'')+(q.dn?' · قضيتي '+q.dn:'')+'</div></div><label style="display:block;font-weight:700;margin:12px 0 4px" for="qd0">أيام عليكِ من سنين قبل</label><div class="row"><input class="in" id="qd0" type="number" min="0" max="999" inputmode="numeric" value="'+(+D.qd0||0)+'" style="flex:1"><button class="ghost" id="qd0B">حدّثي</button></div><p class="sm" style="margin:8px 0 0">أيام الدورة برمضان بتنضاف للقضاء لحالها لما تسجليها بقسم دورتي.</p>';
+ const rm=ramadan();$('rmH').textContent=rm.length?'رمضان '+rm[0].y+' (من '+fmt(rm[0].d)+' تقريباً)':'رمضان';
+ $('rmG').innerHTML=rm.length?'<div class="rg">'+rm.map(r=>{const x=dd(r.s),st=x.fs||(x.pd>0?'e':'');return '<button class="rc'+(st==='r'?' ok':st==='e'?' ex':'')+(r.s===T?' td':'')+'" data-rm="'+r.s+'"'+(r.s>T?' disabled':'')+'><b>'+r.n+'</b><span>'+fmt(r.d)+'</span></button>'}).join('')+'</div><p class="sm">اضغطي على اليوم: صايمة، بعدين مفطرة بعذر. الأخضر صايمة والأصفر عذر.</p>':'<p class="sm">ما قدرت أحسب تاريخ رمضان على هالجهاز.</p>';
+ const y=String(now.getFullYear()),nf=Object.keys(D.d).filter(s=>s.startsWith(y)&&D.d[s].fs==='n').length,up=[];for(let i=1;i<=21&&up.length<6;i++){const d=addD(now,i),w=naflWhy(d);if(w.length)up.push('<li>'+DAY[d.getDay()]+' '+fmt(d)+'<span>'+w.join('، ')+'</span></li>')}
+ $('nfC').innerHTML='<b>صمتي '+nf+' يوم نافلة هالسنة</b><ul class="up" style="margin-top:8px">'+up.join('')+'</ul>'}
+function rEv(){const l=events();$('evL').innerHTML=HJF?l.map(e=>'<div class="li"><span class="tx"><b>'+e.n+'</b><small>'+DAY[e.d.getDay()]+' '+fmt(e.d)+' '+e.d.getFullYear()+' · '+hfmt(e.h)+(e.k?' · '+e.k:'')+'</small></span><span class="tg">'+(e.i===0?'اليوم':e.i===1?'بكرا':'بعد '+e.i+' يوم')+'</span></div>').join(''):'<p class="sm">جوالك ما بيدعم التقويم الهجري.</p>'}
+function rDeen(){rPray();rTsb();rAdh();rFast();rEv()}
+
+// ===== صحتي: أمور بحسّنها =====
+const HLP=[
+{t:'القدم المسطحة',k:'body',wk:12,fr:'d',plan:['شد قوس القدم: اضغطي أصابعك عالأرض وارفعي القوس، 10 ثواني × 10 مرات','لم منشفة بأصابع القدم 3 × 15','رفع الكعبين على درجة 3 × 15','المشي على رؤوس الأصابع 30 ثانية × 3','تدليك باطن القدم بكرة دقيقتين'],tip:'فرش طبي وحذاء بدعم لقوس القدم بيفرقوا كتير. والوزن الزايد بيزيد الضغط على القوس، فنزول الوزن جزء من العلاج. عند الكبار الهدف تخفيف الألم والتعب، مش اختفاء التسطح.'},
+{t:'حدبة الظهر',k:'body',wk:12,fr:'d',plan:['سحب الذقن لورا 3 × 10','ملائكة الحيط: ظهرك عالحيط وارفعي إيديكِ 3 × 10','تمدد الصدر على إطار الباب 30 ثانية × 3','فرد أعلى الظهر على منشفة ملفوفة دقيقتين','تجديف بمطاط أو قناني 3 × 12'],tip:'انتبهي لقعدتك على اللابتوب: الشاشة على مستوى عيونك، وقومي كل 30 دقيقة.'},
+{t:'ميلان الحوض للأمام',k:'body',wk:10,fr:'d',plan:['تمدد عضلة الورك الأمامية وركبتك عالأرض 30 ثانية × 3 لكل جهة','جسر الأرداف 3 × 15','Dead bug 3 × 10','بلانك عالركب 3 × 20 ثانية','إمالة الحوض لورا وإنتِ مستلقية 3 × 12'],tip:'القعدة الطويلة بتقصّر عضلات الورك. قومي وتحركي كل ساعة.'},
+{t:'التوتر والقلق',k:'mind',wk:8,fr:'d',plan:['تنفس بطيء: شهيق 4 ثواني، حبس 4، زفير 6، لمدة 3 دقايق','اكتبي اللي مقلقك وشو الخطوة اللي بإيدك','مشي برا البيت 20 دقيقة','نوم بموعد ثابت'],tip:'إذا القلق أثّر على نومك أو شغلك أكثر من أسبوعين، احكي مع أخصائية نفسية. هاد اهتمام بحالك، مش ضعف.'},
+{t:'الثقة بالنفس',k:'mind',wk:12,fr:'d',plan:['موقف صغير جديد كل يوم: سؤال، رأي، أو سلام على حدا جديد','سجّلي إنجاز بقسم شغلي','قبل أي عرض: تدربي عليه بصوت عالي مرتين'],tip:'الثقة بتيجي من التجربة المتكررة، مش من الشعور. كل موقف صغير بيعدّ.'}
+];
+const HFR=[['d','كل يوم'],['w3','3 مرات بالأسبوع'],['w1','مرة بالأسبوع']];
+const hlWeek=h=>{const a=wkS(now);let c=0;for(let i=0;i<7;i++)if((h.log||{})[ymd(addD(a,i))])c++;return c};
+const hlDue=h=>!h.done&&(h.fr==='d'||(h.fr==='w3'?hlWeek(h)<3:hlWeek(h)<1));
+function hlForm(h){const n=!h;h=h||{k:'body',wk:12,fr:'d',st:T,plan:[]};openSheet(n?'شي بدي أحسّنه':esc(h.t),(n?'<label>ابدئي من قالب جاهز (اختياري)'+selIn('pre',[['','بدون قالب']].concat(HLP.map((p,i)=>[String(i),p.t])),'')+'</label>':'')+'<label>شو؟<input class="in" id="f_t" maxlength="60" value="'+esc(h.t)+'" placeholder="مثلاً: ألم الركبة، الأرق"></label><label>النوع</label>'+chipsIn('k',[['body','جسدي'],['mind','نفسي']],h.k,'radio')+'<div class="g2"><label>بلشت من<input class="in" type="date" id="f_st" value="'+(h.st||T)+'"></label><label>كم أسبوع بده؟<input class="in" id="f_wk" type="number" min="1" max="104" inputmode="numeric" value="'+(h.wk||12)+'"></label></div><label>كم مرة؟</label>'+chipsIn('fr',HFR,h.fr,'radio')+'<label>الخطة والتمارين (كل سطر خطوة)<textarea class="in" id="f_pl" style="min-height:130px">'+esc((h.plan||[]).join('\n'))+'</textarea></label><label>نصايح وملاحظات<textarea class="in" id="f_tp">'+esc(h.tip)+'</textarea></label><label>الأخصائي أو الموعد<input class="in" id="f_doc" maxlength="80" value="'+esc(h.doc)+'" placeholder="مثلاً: علاج طبيعي، د. ..."></label>'+(n?'':'<label style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="f_done"'+(h.done?' checked':'')+' style="width:22px;height:22px">خلصت، تحسّن</label><p><button class="ghost" data-act="hlAsk" style="width:100%">اسألي Claude عن خطتي</button></p>')+btns('hlSave','hlDel',h.id),{id:h.id})}
+ACT.hlSave=()=>{const t=val('t');if(!t){toast('اكتبي شو بدك تحسّني');return}const id=SH.id||uid('h'),old=D.hl.find(x=>x.id===id);const h={id,t,k:chk('k')[0]||'body',st:val('st')||T,wk:Math.max(1,Math.round(num(val('wk')))||12),fr:chk('fr')[0]||'d',plan:val('pl').split('\n').map(x=>x.trim()).filter(Boolean),tip:val('tp'),doc:val('doc'),done:!!($('f_done')&&$('f_done').checked)};if(old)Object.assign(old,h);else{h.log={};h.sc=[];D.hl.push(h)}closeSheet();save();toast(old?'انحفظ':'انضاف. خطوة خطوة بتتحسني')};
+ACT.hlDel=b=>{if(!sure(b))return;D.hl=D.hl.filter(x=>x.id!==SH.id);closeSheet();save()};
+ACT.hlAsk=()=>{const h=D.hl.find(x=>x.id===SH.id);if(h)askClaude(hlPrompt(h))};
+function rHeal(){$('hlL').innerHTML=D.hl.length?D.hl.map(h=>{const wd=Math.max(0,diff(now,parse(h.st))),wn=Math.min(h.wk,Math.floor(wd/7)+1),lg=h.log||{};let dn=0,need=h.fr==='d'?14:h.fr==='w3'?6:2;for(let i=0;i<14;i++)if(lg[ymd(addD(now,-i))])dn++;const ad=Math.min(100,Math.round(dn/need*100)),sc=h.sc||[],f=sc[0],l=sc[sc.length-1],td=sc.find(x=>x.d===T);
+ return '<div class="card'+(h.done?' hdn':'')+'"><div class="row sb"><h3 style="color:var(--berry)">'+esc(h.t)+'</h3><span class="tg">'+(h.k==='mind'?'نفسي':'جسدي')+'</span></div>'+(h.done?'<p class="sm">خلصت وتحسّنت. الله يديم عليكِ الصحة.</p>':'<p class="sm" style="margin:4px 0">الأسبوع '+wn+' من '+h.wk+' · '+catN(HFR,h.fr)+' · التزامك آخر أسبوعين '+ad+'%</p><div class="bar"><i style="width:'+Math.min(100,wd/(h.wk*7)*100)+'%"></i></div><div class="row" style="margin-top:10px"><button class="'+(lg[T]?'pri':'ghost')+'" data-hl="'+h.id+'">'+(lg[T]?'عملتها اليوم ✓':'عملت خطتي اليوم')+'</button><button class="txt" data-hlo="'+h.id+'">الخطة والتفاصيل</button></div><div class="row sb" style="margin-top:6px"><span class="sm">كيف حاسة بالتحسن؟'+(f&&l&&sc.length>1?' (من '+f.v+' لـ '+l.v+')':'')+'</span><div class="stars">'+[1,2,3,4,5].map(i=>'<button data-hls="'+h.id+'|'+i+'" class="'+((td?td.v:0)>=i?'on':'')+'" aria-label="'+i+' من 5">'+ic('star')+'</button>').join('')+'</div></div>')+'</div>'}).join(''):'<p class="sm">ضيفي أول شي بدك تحسّنيه. في قوالب جاهزة للقدم المسطحة والحدبة وميلان الحوض.</p>'}
+
+// ===== بدي أشتري =====
+const SEAS=[['all','عام'],['win','شتوي'],['spr','ربيعي'],['sum','صيفي'],['aut','خريفي']];
+const curSe=()=>{const m=now.getMonth()+1;return m===12||m<=2?'win':m<=5?'spr':m<=8?'sum':'aut'};
+const PAIR={top:['bot','lay','hij'],bot:['top','sho','bag'],full:['hij','sho','bag','lay'],lay:['top','full'],hij:['top','full','cap'],cap:['hij'],sho:['bot','full'],bag:['bot','full'],acc:['top','full','hij']};
+const compat=(a,b)=>isN(a)||isN(b)||a===b;
+const matchN=it=>D.wd.filter(w=>(PAIR[ROLE[it.c]]||[]).includes(ROLE[w.c])&&compat(w.col,it.col)).length;
+const PRI=[['h','ضروري'],['m','بحبه'],['l','لما يتيسّر']];
+let BYS='all';
+function byForm(it){it=it||{c:'top',col:'أسود',se:curSe(),pri:'m'};openSheet(it.id?'عدّلي القطعة':'شي حابة أشتريه',photoIn(it.img)+'<label>النوع'+selIn('c',WCAT,it.c)+'</label><label>اللون</label>'+chipsIn('col',COLS.map(c=>[c[0],'<i class="sw" style="background:'+c[1]+'"></i>'+c[0]]),it.col,'radio')+'<label>الفصل</label>'+chipsIn('se',SEAS,it.se,'radio')+'<label>الأولوية</label>'+chipsIn('pri',PRI,it.pri,'radio')+'<label>الاسم أو المحل<input class="in" id="f_n" maxlength="60" value="'+esc(it.n)+'"></label><div class="g2"><label>السعر (دينار)<input class="in" id="f_pr" type="number" min="0" step="0.5" inputmode="decimal" value="'+(it.pr||'')+'"></label><label>الرابط<input class="in" id="f_u" type="url" value="'+esc(it.u)+'" placeholder="https://"></label></div>'+(it.id?'<p class="sm">بتمشي مع '+matchN(it)+' قطعة من خزانتك.</p><p><button class="ghost" data-act="byGot" style="width:100%">اشتريتها، انقليها لخزانتي</button></p>':'')+btns('bySave','byDel',it.id),{id:it.id})}
+ACT.bySave=async()=>{const id=SH.id||uid('b'),old=D.buy.find(x=>x.id===id);const it={id,c:val('c'),col:chk('col')[0]||'أسود',se:chk('se')[0]||'all',pri:chk('pri')[0]||'m',n:val('n'),pr:num(val('pr'))||0,u:val('u')};it.img=await keepImg(old,id);if(old)Object.assign(old,it);else D.buy.push(it);closeSheet();save();toast('بتمشي مع '+matchN(it)+' قطعة من خزانتك')};
+ACT.byDel=async b=>{if(!sure(b))return;const it=D.buy.find(x=>x.id===SH.id);if(it)await imgDel(it.img);D.buy=D.buy.filter(x=>x.id!==SH.id);closeSheet();save()};
+ACT.byGot=()=>{const it=D.buy.find(x=>x.id===SH.id);if(!it)return;D.wd.push({id:uid('w'),c:it.c,col:it.col,oc:['daily'],n:it.n,se:it.se,img:it.img});D.buy=D.buy.filter(x=>x.id!==it.id);closeSheet();save();boom();toast('مبروك! انضافت لخزانتك')};
+function rBuy(){const L=D.buy,tot=L.reduce((a,x)=>a+(+x.pr||0),0);$('byL').textContent=L.length?L.length+' قطعة بقائمتك'+(tot?'، مجموعها تقريباً '+tot+' دينار':'')+'. قبل ما تشتري، شوفي مع كم قطعة عندك بتمشي.':'صوّري أي شي عجبك وحابة تشتريه: لبس، داخلي، أحذية، شنط، إكسسوارات. وحددي فصله.';
+ $('byS').innerHTML=L.length?'<button class="chip" data-bys="all" aria-pressed="'+(BYS==='all')+'">الكل</button>'+SEAS.map(([k,n])=>'<button class="chip" data-bys="'+k+'" aria-pressed="'+(BYS===k)+'">'+n+' '+L.filter(x=>x.se===k).length+'</button>').join(''):'';
+ const ord={h:0,m:1,l:2};$('byG').innerHTML=L.filter(x=>BYS==='all'||x.se===BYS).slice().sort((a,b)=>ord[a.pri]-ord[b.pri]).map(it=>'<button class="th" data-by="'+it.id+'">'+(it.img?'<img data-img="'+it.img+'" alt="">':'<i style="background:'+((COLX[it.col]||[])[1]||'#ccc')+'"></i>')+(it.pri==='h'?'<em>ضروري</em>':'')+'<span>'+esc(it.n||catN(WCAT,it.c))+(it.pr?' · '+it.pr+' د':'')+' · مع '+matchN(it)+'</span></button>').join('')}
+
+// ===== اسألي Claude =====
+function askClaude(txt){openSheet('اسألي Claude','<p class="sm">نسختلك السؤال. افتحي Claude والصقيه بمحادثة جديدة، وإذا بدك ضيفي صور.</p><textarea class="in" id="f_ask" style="min-height:240px" readonly>'+esc(txt)+'</textarea><div class="row" style="margin-top:10px"><button class="pri" data-act="askCopy">انسخي مرة ثانية</button><a class="ghost" href="https://claude.ai/new" target="_blank" rel="noopener">افتحي Claude</a></div>');try{navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}}
+ACT.askCopy=()=>{const t=$('f_ask');try{navigator.clipboard.writeText(t.value).then(()=>toast('انسخ'),()=>{t.select();toast('حددتلك النص، انسخيه')})}catch(e){t.select()}};
+function profLine(){const c=C();return 'عن حالي: عمري '+(c.age||'؟')+'، طولي '+(c.h||'؟')+' سم، وزني هلأ '+(lastKg()||'؟')+' كغ، وهدفي لنهاية 2027 '+(c.wg||'؟')+' كغ.'+(c.hn?' ملاحظات صحية: '+c.hn+'.':'')+' بعيش بالأردن.'}
+function dayPrompt(){const f=dd(T).fd||{},b=burn(T);let t='هاي أكلي اليوم ('+fmt(now)+'):\n';SLOTS.forEach(([sk,sn])=>{const a=f[sk]||[];if(a.length)t+='- '+sn+': '+a.map(x=>fItem(x).n+' ('+iK(x)+' سعرة)').join('، ')+'\n'});t+='المجموع تقريباً '+dayK(T)+' سعرة من هدف '+kcalT()+'. خطواتي '+(dd(T).st||0)+'، المي '+(dd(T).wa||0)+' كاسات'+(b?'، وحرقي التقريبي '+b.t+' سعرة':'')+'.\n'+profLine()+'\nقيّمي أكلي اليوم بصراحة، وقليلي شو أعدّل بكرا بأكل أردني متوفر وسهل.';return t}
+function monthPrompt(){const y=FM.getFullYear(),m=FM.getMonth(),dim=new Date(y,m+1,0).getDate();let t='هاد ملخص أكلي بشهر '+MON[m]+' '+y+':\n';const freq={};let n=0,k=0;for(let i=1;i<=dim;i++){const s=ymd(new Date(y,m,i)),dk=dayK(s);if(!dk)continue;n++;k+=dk;Object.values(dd(s).fd||{}).flat().forEach(x=>{const nm=fItem(x).n;freq[nm]=(freq[nm]||0)+1})}t+='سجلت '+n+' يوم، ومعدل سعراتي '+(n?Math.round(k/n):0)+' من هدف '+kcalT()+'.\nأكثر شي أكلته: '+Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([a,b])=>a+' ('+b+')').join('، ')+'.\n'+(D.mr[y+'-'+pad(m+1)]?'تقييمي: '+D.mr[y+'-'+pad(m+1)]+'\n':'')+profLine()+'\nقيّمي شهري، واعمليلي خطة أكل للشهر الجاي بأكل أردني، مع قائمة مشتريات.';return t}
+function ofPrompt(){const se=curSe(),sh=SHAPE[shapeOf()];let t='هاي قطع خزانتي:\n';WCAT.forEach(([k,n])=>{const a=D.wd.filter(x=>x.c===k);if(a.length)t+='- '+n+': '+a.map(x=>x.col+(x.n?' ('+x.n+')':'')).join('، ')+'\n'});t+='الفصل هلأ '+catN(SEAS,se)+'، والمناسبة: '+catN(OCC,OFO)+'.'+(sh?' شكل جسمي '+sh.n+'.':'')+' بلبس حجاب.\nاقترحي 5 تنسيقات كاملة من هالقطع بس، مع الشال والحذاء والإكسسوار، وفكرة مكياج لكل وحدة.';return t}
+function hlPrompt(h){return 'بشتغل على تحسين: '+h.t+' ('+(h.k==='mind'?'نفسي':'جسدي')+'). بلشت '+fmt(parse(h.st))+'، وحاطة مدة '+h.wk+' أسبوع، '+catN(HFR,h.fr)+'.\nخطتي:\n'+(h.plan||[]).map(x=>'- '+x).join('\n')+(h.doc?'\nالأخصائي: '+h.doc:'')+'\nتقييمي للتحسن: '+((h.sc||[]).map(x=>x.v).join(' ← ')||'لسا')+'.\n'+profLine()+'\nراجعي خطتي، وقليلي إذا بدها تعديل، وإيمتى لازم أراجع أخصائي.'}
+
+// ===== الحرق =====
+function burn(s){const c=C(),kg=lastKg()||+c.w0,a=+c.age,h=+c.h;if(!(kg&&a&&h))return null;const bmr=10*kg+6.25*h-5*a-161,base=Math.round(bmr*1.15),x=dd(s),st=Math.round((x.st||0)*kg*.0005);let wo=0;if(x.wo&&x.wo.done){const tp=sesType(parse(s)),m=+x.wo.min||30,net=tp==='A'||tp==='B'?2.5:tp==='C'?[0,1.5,4,5,6][lvlW()]:0;wo=Math.round(net*kg*m/60)}return{base,st,wo,t:base+st+wo}}
+
+// ===== ديني اليوم (بقسم اليوم) =====
+function rDnToday(){const ex=exempt(T),p=dd(T).pr||{},qp=dd(T).qp||0,tq=+C().qt||4,w=naflWhy(now),fs=dd(T).fs;let h='';
+ h+=ex?'<p style="margin:0 0 8px">أيام الدورة: الصلاة والصيام معفيين، والأذكار والدعاء مستمرين.</p>':'<div class="prw">'+PRS.map(([k,n])=>'<button data-tpr="'+k+'" class="'+(p[k]?'p-'+p[k]:'')+'"><b>'+n+'</b><span>'+(p[k]?PRST[p[k]][0]:'—')+'</span></button>').join('')+'</div>';
+ h+='<div class="row" style="margin-top:10px"><button class="chip" data-tad="m" aria-pressed="'+adDone(T,'m')+'">أذكار الصباح'+(adDone(T,'m')?' ✓':'')+'</button><button class="chip" data-tad="e" aria-pressed="'+adDone(T,'e')+'">أذكار المسا'+(adDone(T,'e')?' ✓':'')+'</button><button class="chip" id="tqr" aria-pressed="'+(qp>=tq)+'">قرآن '+qp+'/'+tq+' +</button></div>';
+ if(fs)h+='<p class="sm" style="margin:8px 0 0">'+FSN[fs][0]+'. الله يتقبل.</p>';else if(w.length&&!ex)h+='<p class="sm" style="margin:8px 0 0">صيام مستحب اليوم: '+w.join('، ')+'</p>';
+ $('dnC').innerHTML=h}
+
+function rToday2(){const sc=dd(T).scr,tg=+C().scr||3;if(document.activeElement!==$('scI'))$('scI').value=sc??'';let t=0,n=0;for(let i=0;i<7;i++){const v=dd(ymd(addD(now,-i))).scr;if(v!==undefined){t+=v;n++}}
+ $('scS').textContent=(sc!==undefined?sc+' ساعة من هدف '+tg+' ساعات':'هدفك '+tg+' ساعات أو أقل. خدي الرقم من «مدة استخدام الجهاز» بجوالك آخر اليوم.')+(n?' · معدل الأسبوع '+(t/n).toFixed(1)+' ساعة':'');$('scBar').style.width=Math.min(100,(sc||0)/tg*100)+'%';$('scBar').style.background=sc>tg?'var(--bad)':'';
+ const b=burn(T);$('qBurn').textContent=b?b.t:'—';$('qWk').textContent=hm(wkMin(T)+(D.wtr?(Date.now()-D.wtr)/6e4:0)).replace(' س','');rDnToday()}
+function rFood2(){const b=burn(T),k=dayK(T);$('kcB').textContent=b?'حرقتي تقريباً '+b.t+' سعرة (جسمك '+b.base+' + خطوات '+b.st+' + تمرين '+b.wo+')'+(k?' · '+(b.t>=k?'العجز اليوم '+(b.t-k):'زيادة اليوم '+(k-b.t))+' سعرة':''):''}
+function rBurnCard(){const b=burn(T);$('brC').innerHTML=b?'<div class="kc"><div class="big">'+b.t+'</div><div class="sm">سعرة تقريباً اليوم: جسمك وحركتك العادية '+b.base+'، الخطوات '+b.st+'، التمرين '+b.wo+'. أكلتي '+dayK(T)+'.</div></div><p class="sm" style="margin:8px 0 0">الحساب تقريبي (± 20%). ما تاكلي كل اللي حرقتيه، العجز المعتدل هو اللي بينزّل الوزن.</p>':'<p class="sm">كمّلي عمرك وطولك بالإعدادات عشان يطلع الحرق.</p>'}
+
 function render(){
  if(!D.cfg){$('ob').hidden=false;$('obPlant').innerHTML=plant(0,0);return}
- rToday();rFood();rBody();rCare();rRoad();rMonth();rRec();rRt();rWd();rOf();rMk();rPpl();rWork();rPlans();rRem();hydrate();
+ rToday();rFood();rBody();rCare();rRoad();rMonth();rRec();rRt();rWd();rOf();rMk();rPpl();rWork();rPlans();rDeen();rHeal();rBuy();rToday2();rFood2();rBurnCard();rRem();hydrate();
  const nl=lvl(pts());if(D.lv!==undefined&&nl>D.lv){D.lv=nl;store();setTimeout(()=>{boom();toast('مستوى جديد: '+LV[nl][1]+'! نبتتك كبرت')},300)}else if(D.lv===undefined||nl<D.lv){D.lv=nl;store()}
 }
 
@@ -1201,7 +1445,7 @@ const ro=new ResizeObserver(drawW);ro.observe(svg);
 let rDirty=false;
 ['r1','r2','r3'].forEach(i=>$(i).addEventListener('input',()=>{rDirty=true;$('rs').hidden=true}));
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
-document.querySelector('.qs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go,b.dataset.go==='beauty'?'care':undefined)});
+document.querySelector('.qs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const[t,sb]=b.dataset.go.split('|');show(t,sb||(t==='beauty'?'care':t==='body'?'move':undefined))}});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
  if(m==='boost'&&!boostOK().ok){toast('التسريع بينفتح لما التزامك آخر 7 أيام يوصل 80%. هلأ '+boostOK().pct+'%');return}
  day(T).mode=m;save();toast(m==='sick'?'سلامتك. ارتاحي، وسلسلتك محفوظة':m==='tired'?'تمام، النسخة الصغيرة اليوم':m==='boost'?'يلا يا بطلة! وضع القوة':'تمام')});
@@ -1264,14 +1508,14 @@ $('oStart').value=T<Y0?Y0:T;
 $('obF').addEventListener('submit',e=>{e.preventDefault();const a=num($('oAge').value),h=num($('oH').value),w0=num($('oW0').value),wg=num($('oWg').value);if(!okCfg(a,h,w0,wg,$('oErr')))return;D.cfg={name:$('oName').value.trim(),age:a,h,w0,wg,start:$('oStart').value||Y0,uni:[0,2],water:10,created:T};$('ob').hidden=true;save();boom();toast('أهلاً فيكِ! هاي سنتك')});
 
 const DN=['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-function openSet(){const c=C();$('sName').value=c.name||'';$('sAge').value=c.age||'';$('sH').value=c.h||'';$('sW0').value=c.w0||'';$('sWg').value=c.wg||'';$('sStart').value=c.start||Y0;$('sKc').value=c.kcal||'';$('sKc').placeholder=kcalSug()||'';$('sWa').value=c.water||10;$('sWh').value=c.wh||30;$('sShape').value=c.shape||'';
+function openSet(){const c=C();$('sName').value=c.name||'';$('sAge').value=c.age||'';$('sH').value=c.h||'';$('sW0').value=c.w0||'';$('sWg').value=c.wg||'';$('sStart').value=c.start||Y0;$('sKc').value=c.kcal||'';$('sKc').placeholder=kcalSug()||'';$('sWa').value=c.water||10;$('sWh').value=c.wh||30;$('sShape').value=c.shape||'';$('sScr').value=c.scr||3;$('sQt').value=c.qt||4;$('sHn').value=c.hn||'';
  $('sKcS').textContent=kcalSug()?'الرقم المقترح لإلك '+kcalSug()+' سعرة، محسوب من وزنك وطولك وعمرك مع عجز معتدل. هاد رقم مبدئي، عدّليه مع أخصائية التغذية. اتركي الخانة فاضية عشان يتحدث لحاله مع وزنك.':'';
  $('sErr').textContent='';$('sUni').innerHTML=DN.map((n,i)=>'<label><input type="checkbox" value="'+i+'"'+((c.uni||[0,2]).includes(i)?' checked':'')+'><span>'+n+'</span></label>').join('');$('set').hidden=false}
 $('gear').addEventListener('click',openSet);$('gear2').addEventListener('click',openSet);
 $('sClose').addEventListener('click',()=>{$('set').hidden=true});
 $('set').addEventListener('click',e=>{if(e.target.id==='set')$('set').hidden=true});
 $('sSave').addEventListener('click',()=>{const a=num($('sAge').value),h=num($('sH').value),w0=num($('sW0').value),wg=num($('sWg').value);if(!okCfg(a,h,w0,wg,$('sErr')))return;const kc=Math.round(num($('sKc').value));
- D.cfg={...C(),name:$('sName').value.trim(),age:a,h,w0,wg,start:$('sStart').value||Y0,kcal:kc>=1000&&kc<=4000?kc:0,water:Math.min(16,Math.max(4,Math.round(num($('sWa').value))||10)),uni:[...$('sUni').querySelectorAll('input:checked')].map(x=>+x.value),wh:Math.min(80,Math.max(1,Math.round(num($('sWh').value))||30)),shape:$('sShape').value};$('set').hidden=true;save();toast('انحفظ')});
+ D.cfg={...C(),name:$('sName').value.trim(),age:a,h,w0,wg,start:$('sStart').value||Y0,kcal:kc>=1000&&kc<=4000?kc:0,water:Math.min(16,Math.max(4,Math.round(num($('sWa').value))||10)),uni:[...$('sUni').querySelectorAll('input:checked')].map(x=>+x.value),wh:Math.min(80,Math.max(1,Math.round(num($('sWh').value))||30)),shape:$('sShape').value,scr:Math.min(24,Math.max(.5,num($('sScr').value)||3)),qt:Math.min(604,Math.max(1,Math.round(num($('sQt').value))||4)),hn:$('sHn').value.trim()};$('set').hidden=true;save();toast('انحفظ')});
 $('exp').addEventListener('click',async()=>{try{toast('بجهّز النسخة…');const imgs={};for(const k of await imgKeys()){const b=await imgGet(k);if(b)imgs[k]=await blobToURL(b)}const b=new Blob([JSON.stringify({...D,_imgs:imgs})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='2027-backup-'+T+'.json';document.body.appendChild(a);a.click();a.remove();toast('نزلت النسخة مع الصور')}catch(e){toast('ما زبط التنزيل، جربي النسخ')}});
 $('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(D));toast('انسخت البيانات بدون الصور. احفظيها بالملاحظات')}catch(e){toast('ما زبط النسخ')}});
 $('imp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{const x=JSON.parse(t);if(x&&typeof x==='object'&&x.cfg){const im=x._imgs||{};delete x._imgs;D=x;norm();Promise.all(Object.entries(im).map(([k,v])=>imgPut(k,dataToBlob(v)))).then(()=>{save();toast('رجعت بياناتك وصورك')});$('set').hidden=true}else toast('هاد الملف مش نسخة من التطبيق')}).catch(()=>toast('ما قدرت أقرا الملف'));e.target.value=''});
@@ -1325,6 +1569,30 @@ $('plNew').addEventListener('click',()=>plForm());
 $('plF').addEventListener('click',e=>{const b=e.target.closest('[data-plf]');if(b){PLF=b.dataset.plf;rPlans()}});
 ['plU','plL'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-pl]');if(b)plForm(D.pl.find(x=>x.id===b.dataset.pl))}));
 setInterval(()=>{if(D.wtr&&V==='life'&&SUB.life==='work')rWork()},60000);
+
+// ===== أحداث: ديني، صحتي، بدي أشتري، الجوال =====
+$('prL').addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;const x=day(T);x.pr={...(x.pr||{})};const k=b.dataset.pr,v=nextPr(x.pr[k]);if(v)x.pr[k]=v;else delete x.pr[k];save();if(v==='o'){vib(15);if(prOnTime(T)===5){boom();toast('الخمس صلوات بوقتها! الله يتقبل')}else toast('تقبل الله')}});
+$('snL').addEventListener('click',e=>{const b=e.target.closest('[data-sn]');if(!b)return;const x=day(T);x.sn={...(x.sn||{})};x.sn[b.dataset.sn]=!x.sn[b.dataset.sn];save()});
+$('qrC').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){qrAdd(+b.dataset.q);return}if(e.target.id==='qrPB'){const v=Math.round(num($('qrP').value));if(v>=0&&v<=604){D.qpos=v;save();toast('حدّثت مكانك')}}});
+$('tsC').addEventListener('click',e=>{const p=e.target.closest('[data-tsp]');if(p){TSP=+p.dataset.tsp;rTsb();return}const t=e.target.closest('[data-tst]');if(t){TST=+t.dataset.tst;rTsb();return}if(e.target.id==='tsR'){const x=day(T);x.tb={...(x.tb||{})};x.tb[TSP]=0;store();rTsb();return}
+ if(e.target.closest('#tsGo')){const x=day(T);x.tb={...(x.tb||{})};x.tb[TSP]=(x.tb[TSP]||0)+1;store();const c=x.tb[TSP];if(TST&&c%TST===0){vib([40,60,40]);toast('خلصتي '+TST+'! '+TSB[TSP])}else vib(12);rTsb()}});
+$('adC').addEventListener('click',e=>{const b=e.target.closest('[data-ads]');if(b){ADS=b.dataset.ads;rAdh()}});
+$('adL').addEventListener('click',e=>{if(e.target.id==='adR'){const x=day(T);x.ad={...(x.ad||{})};x.ad[ADS]={};save();return}const b=e.target.closest('[data-dk]');if(!b)return;const i=+b.dataset.dk,it=ADX[ADS][2][i],x=day(T);x.ad={...(x.ad||{})};x.ad[ADS]={...(x.ad[ADS]||{})};const c=x.ad[ADS][i]||0;if(c>=it[1])return;x.ad[ADS][i]=c+1;store();vib(10);if(c+1>=it[1]){if(adDone(T,ADS)){boom();toast(ADX[ADS][1]+' خلصت. الله يحفظك')}render()}else{b.querySelector('.dc').textContent=(c+1)+'/'+it[1]}});
+$('fsT').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(!b)return;const x=day(T),v=b.dataset.fs;if(v)x.fs=v;else delete x.fs;save();if(v&&v!=='e')toast('الله يتقبل صيامك')});
+$('qdC').addEventListener('click',e=>{if(e.target.id==='qd0B'){D.qd0=Math.max(0,Math.round(num($('qd0').value)));save();toast('حدّثت')}});
+$('rmG').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||b.disabled)return;const x=day(b.dataset.rm),c=x.fs||'';if(c==='')x.fs='r';else if(c==='r')x.fs='e';else delete x.fs;save()});
+$('dnC').addEventListener('click',e=>{const p=e.target.closest('[data-tpr]');if(p){const x=day(T);x.pr={...(x.pr||{})};const k=p.dataset.tpr,v=nextPr(x.pr[k]);if(v)x.pr[k]=v;else delete x.pr[k];save();if(v==='o')vib(15);return}const a=e.target.closest('[data-tad]');if(a){ADS=a.dataset.tad;show('deen','adh');return}if(e.target.closest('#tqr'))qrAdd(1)});
+$('hlNew').addEventListener('click',()=>hlForm());
+$('hlL').addEventListener('click',e=>{const d=e.target.closest('[data-hl]');if(d){const h=D.hl.find(x=>x.id===d.dataset.hl);h.log={...(h.log||{})};h.log[T]=!h.log[T];if(!h.log[T])delete h.log[T];save();if(h.log[T])toast(pick(['جسمك بيشكرك','خطوة كمان للتحسن','هيك بتتحسني']));return}const o=e.target.closest('[data-hlo]');if(o){hlForm(D.hl.find(x=>x.id===o.dataset.hlo));return}const s=e.target.closest('[data-hls]');if(s){const[id,v]=s.dataset.hls.split('|');const h=D.hl.find(x=>x.id===id);h.sc=(h.sc||[]).filter(x=>x.d!==T).concat([{d:T,v:+v}]);save()}});
+$('sheet').addEventListener('change',e=>{if(e.target.id!=='f_pre')return;const p=HLP[+e.target.value];if(!p)return;$('f_t').value=p.t;$('f_wk').value=p.wk;$('f_pl').value=p.plan.join('\n');$('f_tp').value=p.tip;document.querySelectorAll('#f_k input').forEach(x=>{x.checked=x.value===p.k});document.querySelectorAll('#f_fr input').forEach(x=>{x.checked=x.value===p.fr})});
+$('byNew').addEventListener('click',()=>byForm());
+$('byS').addEventListener('click',e=>{const b=e.target.closest('[data-bys]');if(b){BYS=b.dataset.bys;rBuy();hydrate()}});
+$('byG').addEventListener('click',e=>{const b=e.target.closest('[data-by]');if(b)byForm(D.buy.find(x=>x.id===b.dataset.by))});
+$('scB').addEventListener('click',()=>{const v=num($('scI').value);if(!($('scI').value!==''&&v>=0&&v<=24)){toast('اكتبي عدد الساعات');return}day(T).scr=v;save();toast(v<=(+C().scr||3)?'ضمن هدفك. برافو!':'أكثر من هدفك. بكرا جربي حد التطبيقات')});
+$('askDay').addEventListener('click',()=>askClaude(dayPrompt()));
+$('askMonth').addEventListener('click',()=>askClaude(monthPrompt()));
+$('askOf').addEventListener('click',()=>{if(!D.wd.length){toast('صوّري قطع خزانتك أول');return}askClaude(ofPrompt())});
+$('ofSe').addEventListener('change',()=>{OFR=[];rOf()});
 
 show('today');render();
 }

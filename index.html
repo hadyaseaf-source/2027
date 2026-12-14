@@ -96,7 +96,12 @@ textarea.in{min-height:80px;resize:vertical}
 .glass{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
 .glass button{width:34px;height:44px;border:0;background:none;padding:0;color:var(--berry)}
 .glass svg{width:30px;height:40px}
-.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sl{display:grid;gap:12px}
+.tp{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.tp select{min-height:48px;min-width:72px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:0 8px;font-size:17px;font-weight:700}
+.ap{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-inline-start:4px}
+.ap button{border:0;background:var(--card);color:var(--ink);min-width:56px;min-height:46px;font-weight:700}
+.ap button[aria-pressed=true]{background:var(--berry);color:var(--on)}
 .sl label{font-size:13.5px;color:var(--mut);font-weight:700}
 .stars{display:flex;gap:2px}
 .stars button{width:44px;height:44px;border:0;background:none;color:var(--line);padding:0;display:grid;place-items:center}
@@ -130,7 +135,7 @@ textarea.in{min-height:80px;resize:vertical}
   <div class="card"><div class="row sb"><b id="waT"></b><div class="row"><button class="ghost" id="waM" aria-label="كاسة أقل">−</button><button class="pri" id="waP">+ كاسة</button></div></div><div class="glass" id="glass"></div><span class="sm">الكاسة 250 مل</span></div>
   <h2>نومي</h2>
   <div class="card">
-   <div class="sl"><label>نمت الساعة<input class="in" type="time" id="slB"></label><label>صحيت الساعة<input class="in" type="time" id="slW"></label></div>
+   <div class="sl"><div><span class="sm" style="font-weight:700">نمت الساعة</span><div class="tp" id="tpB"></div></div><div><span class="sm" style="font-weight:700">صحيت الساعة</span><div class="tp" id="tpW"></div></div></div>
    <div class="row sb" style="margin-top:8px"><span class="sm">كيف كان نومك؟</span><div class="stars" id="slQ"></div></div>
    <p class="sm" id="slS" style="margin:4px 0 0"></p>
   </div>
@@ -937,6 +942,10 @@ function show(v,sub){V=v;if(sub)SUB[v]=sub;document.querySelectorAll('.view').fo
  window.scrollTo(0,0);if(v==='body')drawW();hydrate()}
 $('gear').innerHTML=ic('gear');
 
+function tpH(f,v,dap){let h='',m='',ap=dap;if(v){const[a,b]=v.split(':').map(Number);ap=a>=12?'م':'ص';h=a%12||12;m=b}
+ const o=(arr,sel,pd)=>'<option value="">--</option>'+arr.map(x=>'<option value="'+x+'"'+(sel!==''&&+sel===x?' selected':'')+'>'+(pd&&x<10?'0'+x:x)+'</option>').join('');
+ return '<select data-tf="'+f+'" data-tk="h" aria-label="الساعة">'+o([1,2,3,4,5,6,7,8,9,10,11,12],h)+'</select><b>:</b><select data-tf="'+f+'" data-tk="m" aria-label="الدقايق">'+o([0,5,10,15,20,25,30,35,40,45,50,55],m,1)+'</select><span class="ap">'+[['ص','AM'],['م','PM']].map(([x,l])=>'<button data-tf="'+f+'" data-ap="'+x+'" aria-pressed="'+(ap===x)+'">'+l+'</button>').join('')+'</span>'}
+function tpRead(f,apo){const c=$(f==='b'?'tpB':'tpW'),h=+c.querySelector('[data-tk="h"]').value,m=c.querySelector('[data-tk="m"]').value,pb=c.querySelector('[data-ap][aria-pressed="true"]'),ap=apo||(pb?pb.dataset.ap:(f==='b'?'م':'ص'));if(!h||m==='')return null;return pad(h%12+(ap==='م'?12:0))+':'+pad(+m)}
 function rToday(){
  const c=C(),hr=now.getHours(),m=modeOf(T);
  $('hello').textContent=(hr<12?'صباح الخير':'مسا الخير')+(c.name?' يا '+c.name:' يا بطلة');
@@ -971,7 +980,7 @@ function rToday(){
  $('nexth').textContent=a.length?'عادة جديدة كل كم أسبوع. والتسريع بس بالتزام فوق 80%.':'';
  const wa=dd(T).wa||0,wt=waterT(T);$('waT').textContent=wa+' من '+wt+' كاسات';
  let g='';for(let i=0;i<Math.max(wt,wa);i++)g+='<button data-g="'+(i+1)+'" aria-label="كاسة '+(i+1)+'">'+GL.replace('FILL',i<wa?'#7cc3e8':'none')+'</button>';$('glass').innerHTML=g;
- const sl=dd(T).sl||{};if(document.activeElement!==$('slB'))$('slB').value=sl.b||'';if(document.activeElement!==$('slW'))$('slW').value=sl.w||'';
+ const sl=dd(T).sl||{};$('tpB').innerHTML=tpH('b',sl.b,'م');$('tpW').innerHTML=tpH('w',sl.w,'ص');
  $('slQ').innerHTML=[1,2,3,4,5].map(i=>'<button data-q="'+i+'" class="'+((sl.q||0)>=i?'on':'')+'" aria-label="'+i+' من 5">'+ic('star')+'</button>').join('');
  const hs=sleepH(sl);let t7=0,n7=0;for(let i=0;i<7;i++){const h=sleepH(dd(ymd(addD(now,-i))).sl);if(h){t7+=h;n7++}}
  $('slS').textContent=(hs?'نمتي '+hs.toFixed(1)+' ساعة. ':'سجّلي إيمتى نمتي وصحيتي. ')+(n7?'معدّلك آخر أسبوع '+(t7/n7).toFixed(1)+' ساعة.':'')+(hs&&hs<7?' جسمك بده 7 لـ 8 ساعات، خصوصاً مع الهرمونات.':'');
@@ -1462,8 +1471,7 @@ $('waP').addEventListener('click',()=>setWater((dd(T).wa||0)+1));
 $('waM').addEventListener('click',()=>setWater((dd(T).wa||0)-1));
 $('glass').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g;setWater(g===(dd(T).wa||0)?g-1:g)});
 function setSleep(f,v){const x=day(T);x.sl={...(x.sl||{})};x.sl[f]=v;save()}
-$('slB').addEventListener('change',e=>setSleep('b',e.target.value));
-$('slW').addEventListener('change',e=>setSleep('w',e.target.value));
+['tpB','tpW'].forEach(id=>{const el=$(id);el.addEventListener('change',e=>{const f=e.target.dataset.tf;if(!f)return;const v=tpRead(f);if(v)setSleep(f,v)});el.addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;el.querySelectorAll('[data-ap]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const v=tpRead(b.dataset.tf,b.dataset.ap);if(v)setSleep(b.dataset.tf,v)})});
 $('slQ').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)setSleep('q',+b.dataset.q)});
 function setSteps(inp){const v=Math.round(num(inp.value));if(v<0||v>80000){toast('رقم الخطوات مش منطقي');return}const x=day(T),was=(x.st||0)>=stepT(T);x.st=v;save();if(!was&&v>=stepT(T)){boom();toast('هدف الخطوات خلص! رجليكِ بطلات')}else toast('انسجلت')}
 $('stB').addEventListener('click',()=>setSteps($('stI')));
